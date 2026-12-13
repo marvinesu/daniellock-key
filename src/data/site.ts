@@ -9,6 +9,14 @@ export const services=[
  {slug:'car-lockout',type:'Entry only',title:'Passenger-Vehicle Lockout',short:'Authorized entry when keys are locked inside a passenger vehicle.',detail:'This service does not include replacement keys, cutting, fob programming, transponders, or ignition work.'}
 ] as const;
 
+export function canonicalServicePath(slug: (typeof services)[number]['slug']) {
+  switch (slug) {
+    case 'home-lockout': return '/house-lockout/';
+    case 'commercial-lock-service': return '/commercial-lockout/';
+    default: return `/${slug}/`;
+  }
+}
+
 export const faqs=[
  ['Will Daniel be the person I speak with?','Daniel’s service is presented as owner-operated and personal. Current availability for a specific request is confirmed by phone.'],
  ['What should I have ready for a lockout?','Bring identification and proof that you are authorized to enter the property or vehicle.'],
