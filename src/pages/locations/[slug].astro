@@ -1,4 +1,15 @@
 ---
-import LocationPage from '../../components/LocationPage.astro';import {locations} from '../../data/locations';export function getStaticPaths(){return locations.map(location=>({params:{slug:location.slug},props:{location}}))}const {location}=Astro.props;
+import AreaLandingPage from '../../components/AreaLandingPage.astro';
+import LocationPage from '../../components/LocationPage.astro';
+import { newAreaLandings } from '../../data/areaLandings';
+import { locations } from '../../data/locations';
+
+export function getStaticPaths() {
+  return [
+    ...locations.map((location) => ({ params: { slug: location.slug }, props: { kind: 'existing' as const, location } })),
+    ...newAreaLandings.map((landing) => ({ params: { slug: landing.slug }, props: { kind: 'area' as const, landing } })),
+  ];
+}
+const page = Astro.props;
 ---
-<LocationPage {location}/>
+{page.kind === 'existing' ? <LocationPage location={page.location}/> : <AreaLandingPage landing={page.landing}/>}

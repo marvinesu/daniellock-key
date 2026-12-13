@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { areaLandingPath, type AreaLanding } from '../data/areaLandings';
+import { getLocalServiceLabel, getLocalServiceNote } from '../data/localServiceNotes';
+import { areaLabel } from '../data/serviceAreas';
+import { site } from '../data/site';
+
+const { landing } = Astro.props as { landing: AreaLanding };
+const name = areaLabel(landing);
+const path = areaLandingPath(landing.name)!;
+const url = new URL(path, site.domain).href;
+const serviceNote = getLocalServiceNote(landing.name);
+const related = landing.nearby.flatMap((area) => {
+  const href = areaLandingPath(area);
+  return href ? [{ area, href }] : [];
+});
+const schema = [
+  {
+    '@type': 'Service',
+    name: `Mobile locksmith service in ${name}`,
+    url,
+    provider: { '@id': `${site.domain}/#organization` },
+    areaServed: { '@type': landing.type, name },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.domain + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Service areas', item: site.domain + '/service-areas/' },
+      { '@type': 'ListItem', position: 3, name, item: url },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={`Mobile Locksmith in ${name} | ${site.name}`}
+  description={landing.lede}
+  canonical={path}
+  headerArea={landing.name}
+  {schema}
+>
+  <section class="local-hero area-landing-hero">
+    <div class="shell area-hero-grid">
+      <div>
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span>
+          <a href="/service-areas/">Service areas</a><span aria-hidden="true">/</span>
+          <span aria-current="page">{name}</span>
+        </nav>
+        <p class="kicker">Daniel’s mobile service · {landing.region}</p>
+        <h1>Mobile locksmith in {name}</h1>
+        <p class="lede">{landing.lede}</p>
+        <div class="actions">
+          <a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel · {site.phone}</a>
+          <a class="outline" href="/contact/#request">Request a rekey or repair</a>
+        </div>
+      </div>
+      <aside class="map-card area-visit" aria-label="What to have ready">
+        <h2>What to have ready</h2>
+        <ul class="check-list">
+          {landing.checklist.map((item) => <li>{item}</li>)}
+        </ul>
+        <p>Daniel comes to you. Call with your address to confirm availability; there is no walk-in shop.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section shell area-main">
+    <div>
+      <h2>{landing.heading}</h2>
+      <p>{landing.advice}</p>
+      {landing.reference && <p><a href={landing.reference.href}>{landing.reference.label}</a></p>}
+    </div>
+    {serviceNote && <div class="area-service-panel">
+      <h2>Find the right service</h2>
+      <p>{serviceNote.focus}</p>
+      <ul>
+        {serviceNote.links.map((href) => <li><a href={href}>{getLocalServiceLabel(href)}</a></li>)}
+        <li><a href="/all-services/">See all home, business and car lockout services</a></li>
+      </ul>
+    </div>}
+  </section>
+
+  <section class="section shell area-next">
+    <h2>Need help now or planning a visit?</h2>
+    <div class="area-next-grid">
+      <div>
+        <h3>Locked out right now</h3>
+        <p>Call Daniel rather than waiting for a form reply. Have photo ID and something that shows you can enter. If it is locked inside, tell Daniel before the visit.</p>
+        <a href={`tel:${site.phoneHref}`}>Call {site.phone}</a>
+      </div>
+      <div>
+        <h3>Rekey or lock repair</h3>
+        <p>Share the address, the doors involved and when you can be there. The form is a request, not a confirmed appointment.</p>
+        <a href="/contact/#request">Request a visit</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nearby">
+    <div class="shell">
+      <h2>{landing.type === 'AdministrativeArea' ? 'Find your city or neighborhood' : 'Other listed service areas'}</h2>
+      <div>
+        {related.map(({ area, href }) => <a href={href}>{area}<span>Mobile locksmith service →</span></a>)}
+        <a href="/service-areas/">All coverage areas<span>See the service area list →</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .area-landing-hero { padding-block: clamp(2.6rem, 6vw, 5.5rem); }
+  .area-hero-grid { display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(0, .84fr); gap: clamp(1.35rem, 4vw, 4rem); align-items: center; }
+  .area-hero-grid h1 { max-width: 17ch; font-size: clamp(2.15rem, 4.7vw, 3.8rem); text-wrap: balance; overflow-wrap: break-word; }
+  .area-hero-grid .actions { align-items: flex-start; gap: .65rem; }
+  .area-hero-grid .actions a { max-width: 100%; box-sizing: border-box; white-space: normal; line-height: 1.3; }
+  .area-visit { padding: clamp(1rem, 3vw, 1.75rem); }
+  .area-visit h2, .area-main h2, .area-next h2 { margin-top: 0; font-size: clamp(1.45rem, 3vw, 2.1rem); text-wrap: balance; }
+  .area-visit p { font-size: .92rem; margin-bottom: 0; }
+  .area-main, .area-next-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); align-items: start; }
+  .area-service-panel, .area-next-grid > div { background: #f1f7ff; border: 1px solid #cbd5e1; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.6rem); }
+  .area-service-panel ul { padding-left: 1.15rem; margin-bottom: 0; }
+  .area-service-panel li + li { margin-top: .35rem; }
+  .area-main a, .area-next a { text-decoration: underline; text-underline-offset: .15em; }
+  @media (max-width: 800px) {
+    .area-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .area-main, .area-next-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeafletMap from '../components/LeafletMap.astro';
 import { site } from '../data/site';
-import { findLocation, locations } from '../data/locations';
+import { locations } from '../data/locations';
+import { areaLandingPath } from '../data/areaLandings';
 import { getLocalServiceLabel, getLocalServiceNote } from '../data/localServiceNotes';
 import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
 ---
@@ -30,20 +31,18 @@ import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
           <ul class="coverage-list">
             {group.areas.map((area) => {
               const details = getLocalServiceNote(area.name);
-              const existing = findLocation(area.name);
+              const href = areaLandingPath(area.name);
               return <li class="coverage-item" data-service-area={area.name}>
-                {details ? (
-                  <details>
-                    <summary><strong>{areaLabel(area)}</strong><span>{details.focus}</span></summary>
-                    <div class="coverage-detail">
-                      <p>{details.note}</p>
-                      <ul class="coverage-links">
-                        {details.links.map((href) => <li><a href={href}>{getLocalServiceLabel(href)}</a></li>)}
-                        {existing && <li><a href={'/locations/' + existing.slug + '/'}>Read the {existing.name} guide</a></li>}
-                      </ul>
-                    </div>
-                  </details>
-                ) : <strong>{areaLabel(area)}</strong>}
+                <h4>{href ? <a class="coverage-area-link" href={href}>{areaLabel(area)}<span aria-hidden="true"> →</span></a> : areaLabel(area)}</h4>
+                {details && <details>
+                  <summary>{details.focus}</summary>
+                  <div class="coverage-detail">
+                    <p>{details.note}</p>
+                    <ul class="coverage-links">
+                      {details.links.map((serviceHref) => <li><a href={serviceHref}>{getLocalServiceLabel(serviceHref)}</a></li>)}
+                    </ul>
+                  </div>
+                </details>}
               </li>;
             })}
           </ul>
@@ -80,11 +79,11 @@ import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
   .coverage-region { padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid #cbd5e1; border-radius: 1rem; background: #fff; }
   .coverage-region h3 { margin-top: 0; }
   .coverage-list { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
-  .coverage-item { min-width: 0; }
-  .coverage-item details { border: 1px solid #cbd5e1; border-radius: .75rem; background: #f0f7fb; }
-  .coverage-item summary { cursor: pointer; color: #00296b; padding: .78rem .9rem; line-height: 1.4; }
-  .coverage-item summary strong { font-size: 1.06rem; }
-  .coverage-item summary span { display: block; margin: .28rem 0 0 1rem; color: #34495e; font-size: .9rem; }
+  .coverage-item { min-width: 0; border: 1px solid #cbd5e1; border-radius: .75rem; background: #f0f7fb; }
+  .coverage-item h4 { margin: 0; font-size: 1.06rem; }
+  .coverage-area-link { display: block; color: #00296b; padding: .65rem .9rem .1rem; text-decoration: underline; text-underline-offset: .14em; }
+  .coverage-area-link:focus-visible { outline: 2px solid #00296b; outline-offset: -3px; border-radius: .5rem; }
+  .coverage-item summary { cursor: pointer; color: #34495e; padding: .3rem .9rem .65rem; font-size: .9rem; line-height: 1.4; }
   .coverage-item summary:focus-visible { outline: 2px solid #00296b; outline-offset: 3px; border-radius: .5rem; }
   .coverage-detail { padding: 0 .95rem .9rem; }
   .coverage-detail p { margin: 0 0 .65rem; }
