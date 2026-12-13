@@ -1,3 +1,5 @@
+import {getLocalServiceNote} from '../src/data/localServiceNotes';
+import {locations} from '../src/data/locations';
 import {areaLabel,serviceAreaGroups,serviceAreaSchema} from '../src/data/serviceAreas';
 import {describe,expect,it} from 'vitest';import {readFileSync,existsSync,statSync} from 'node:fs';import {services,site} from '../src/data/site';import {residentialDetails,commercialDetails} from '../src/data/serviceArchitecture';
 import workerRuntime from '../worker/index';
@@ -29,5 +31,15 @@ describe("Daniel's Lock & Key release contract",()=>{
    expect(read('src/pages/service-areas.astro')).toContain('serviceAreaGroups.map');
    expect(read('src/pages/business-information.astro')).toContain('serviceAreaGroups.map');
    expect(read('src/layouts/BaseLayout.astro')).toContain('areaServed:serviceAreaSchema');
+ });
+ it('gives each published area and existing guide distinct useful copy and canonical service links',()=>{
+   const names=[...new Set([...serviceAreaGroups.flatMap(group=>group.areas.map(area=>area.name)),...locations.map(location=>location.name)])];
+   expect(names).toHaveLength(27);
+   const details=names.map(name=>getLocalServiceNote(name));
+   expect(details.every(entry=>entry && entry.note.length>110 && entry.links.length>0)).toBe(true);
+   expect(new Set(details.map(entry=>entry?.note)).size).toBe(names.length);
+   expect(details.flatMap(entry=>entry?.links||[]).every(href=>!href.startsWith('/services/'))).toBe(true);
+   expect(read('src/pages/service-areas.astro')).toContain('data-service-area={area.name}');
+   expect(read('src/components/LocationPage.astro')).toContain('localNote.note');
  });
 });
