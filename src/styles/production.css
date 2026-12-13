@@ -81,3 +81,38 @@ main h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.18}
 
 /* Keep the mobile call link tappable without obscuring page content. */
 @media(max-width:520px){.floating-call{width:56px!important;height:56px!important;min-height:56px!important;max-width:56px!important;padding:0!important;justify-content:center!important;border-radius:50%!important}.floating-call>span:first-child,.floating-call-icon{width:38px!important;height:38px!important;flex:0 0 38px!important}.floating-call strong{display:none!important}}
+
+/* Preserve responsive service imagery and hero presentation already used in production. */
+.service-list-with-media article{grid-template-columns:minmax(180px,230px) 48px minmax(0,1fr) auto;gap:1.35rem}
+.service-card-media{background:#eaf1f8;border-radius:10px;display:block;overflow:hidden}
+.service-card-media img{aspect-ratio:16/9;object-fit:cover;width:100%;transition:transform .35s;display:block}
+.service-list-with-media article:hover .service-card-media img{transform:scale(1.025)}
+main :is(.hero,.page-hero,.local-hero,.location-hero) h1{max-width:18ch!important;font-size:clamp(2.35rem,3.65vw,3.7rem)!important;line-height:1.05!important}
+main h2{font-size:clamp(1.75rem,2.55vw,2.7rem)!important;line-height:1.1!important}
+@media (width<=800px){.service-list-with-media article{grid-template-columns:44px minmax(0,1fr);gap:1rem}}
+@media (width<=800px){.service-list-with-media .service-card-media{grid-column:1/-1}}
+@media (width<=800px){.service-list-with-media article>a{grid-column:2}}
+@media (width<=800px){main :is(.hero,.page-hero,.local-hero,.location-hero) h1{max-width:20ch!important;font-size:clamp(2.05rem,8.4vw,2.85rem)!important}}
+@media (width<=800px){main h2{font-size:clamp(1.55rem,6.6vw,2.2rem)!important}}
+@media (prefers-reduced-motion:reduce){.service-card-media img{transition:none}}
+.local-service-grid:not(.local-service-grid-with-media) a{padding-top:0;overflow:hidden}
+.local-service-grid:not(.local-service-grid-with-media) a:before{content:"";aspect-ratio:16/9;background:url(/images/services/door-hardware-sm.webp) 50%/cover no-repeat;width:calc(100% + 2.8rem);margin:0 -1.4rem .55rem;display:block}
+.local-service-grid:not(.local-service-grid-with-media) a:first-child:before{background-image:url(/images/services/bungalow-entry-sm.webp)}
+.local-service-grid:not(.local-service-grid-with-media) a:nth-child(2):before{background-image:url(/images/services/rekeying-sm.webp)}
+.local-service-grid:not(.local-service-grid-with-media) a:nth-child(4):before{background-image:url(/images/services/apartment-entry-sm.webp)}
+.local-service-grid:not(.local-service-grid-with-media) a:nth-child(5):before{background-image:url(/images/services/commercial-storefront-sm.webp)}
+.local-service-grid:not(.local-service-grid-with-media) a:nth-child(6):before{background-image:url(/images/services/car-service-sm.webp)}
+.service-page-hero-grid{grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);align-items:center;gap:clamp(2rem,5vw,5rem);display:grid}
+.service-page-hero-copy{min-width:0}
+.service-page-hero-copy .breadcrumbs{margin-bottom:clamp(1.2rem,2.4vw,2rem)}
+.service-page-hero-media{background:#00296b;border:1px solid #00296b29;border-radius:1.4rem;min-width:0;margin:0;position:relative;overflow:hidden;box-shadow:0 24px 58px #00296b2e}
+.service-page-hero-media picture,.service-page-hero-media img{width:100%;display:block}
+.service-page-hero-media img{aspect-ratio:3/2;object-fit:cover}
+.service-page-hero-media figcaption{color:#fff;background:linear-gradient(#0000,#00296bf0);justify-content:space-between;align-items:end;gap:1rem;padding:1rem 1.15rem;font-weight:900;display:flex;position:absolute;inset:auto 0 0}
+.service-page-hero-media figcaption small{letter-spacing:.08em;text-transform:uppercase;opacity:.82;font-size:.7rem}
+@media (width<=900px){.service-page-hero-grid{grid-template-columns:1fr}}
+@media (width<=900px){.service-page-hero-media{max-width:720px}}
+@media (width<=900px){.service-page-hero-copy .actions{margin-bottom:.25rem}}
+@media (width<=520px){.service-page-hero-grid{gap:1.75rem}}
+@media (width<=520px){.service-page-hero-media{border-radius:1rem}}
+@media (width<=520px){.service-page-hero-media figcaption{flex-direction:column;align-items:start;gap:.2rem;padding:.85rem 1rem}}
