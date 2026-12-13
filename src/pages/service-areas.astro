@@ -12,17 +12,17 @@ import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
     <div class="shell">
       <p class="kicker">Owner-operated mobile locksmith</p>
       <h1 class="coverage-title">Locksmith coverage in Los Angeles and Riverside</h1>
-      <p class="lede">Daniel provides mobile locksmith service, not walk-in service. Share the exact address and what needs attention so he can confirm coverage and current availability.</p>
+      <p class="lede">Daniel comes to your home, business or parked car. Find your area below, then call with your address to check availability.</p>
       <div class="actions">
         <a class="pill" href={'tel:' + site.phoneHref}>Call Daniel · {site.phone}</a>
-        <a class="outline" href="/contact/">Request scheduled service</a>
+        <a class="outline" href="/contact/">Request a rekey or repair</a>
       </div>
     </div>
   </section>
   <section class="section shell" aria-labelledby="coverage-title">
-    <p class="kicker">Confirm your address before dispatch</p>
-    <h2 id="coverage-title">Published service areas</h2>
-    <p>Choose an area for service options and what to have ready when you call.</p>
+    <p class="kicker">Mobile service by address</p>
+    <h2 id="coverage-title">Cities and neighborhoods Daniel serves</h2>
+    <p>Open your area for common lock problems, service options and what to tell Daniel.</p>
     <div class="coverage-regions">
       {serviceAreaGroups.map((group) => (
         <section class="coverage-region" aria-labelledby={group.id + '-coverage'}>
@@ -53,10 +53,10 @@ import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
   </section>
   <div class="section shell">
     <LeafletMap id="hollywood-coverage-map" eyebrow="Central Los Angeles neighborhood guides"
-      title="Find the neighborhood before you call."
-      description="Pins show neighborhood centers for the local guides below. They do not represent storefronts or a coverage boundary."
+      title="Map of neighborhood guides"
+      description="The pins show the neighborhoods in the guides below, not shop locations. Call to check your address."
       center={[34.078,-118.315]} zoom={11}
-      points={locations.map(({lat,lon,name})=>({lat,lng:lon,label:name,description:'Neighborhood-center reference. Confirm the exact address by phone.'}))}
+      points={locations.map(({lat,lon,name})=>({lat,lng:lon,label:name,description:'Neighborhood center. Call Daniel to check your address.'}))}
       actionHref="https://www.openstreetmap.org/#map=11/34.078/-118.315"
       actionLabel="Open the area map on OpenStreetMap"/>
   </div>

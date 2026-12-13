@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { expandedFaqs } from '../data/faq-expanded';
 ---
-<BaseLayout title="Hollywood Locksmith FAQ | Daniel's Lock & Key" description="30 plain answers about Hollywood lockouts, rekeying, repairs, landlord service, authorization, pricing, coverage, and vehicle-entry limits.">
-  <section class="page-hero"><div class="shell"><p class="kicker">30 useful answers before you call</p><h1>Locksmith questions, answered by an owner-operated service.</h1><p class="lede">Review service scope, authorization, preparation, and next steps. Call to confirm the exact address and current availability.</p></div></section>
+<BaseLayout title="Hollywood Locksmith FAQ | Daniel's Lock & Key" description="Answers about Hollywood lockouts, rekeying, lock repair, price estimates and where Daniel can help.">
+  <section class="page-hero"><div class="shell"><p class="kicker">Before you call Daniel</p><h1>Frequently asked locksmith questions</h1><p class="lede">Find out what to have ready, when you need a rekey instead of a replacement, and how Daniel checks your address, price and timing.</p></div></section>
   <section class="section shell faq full"><div><p class="kicker">Frequently asked questions</p><h2>Choose a question</h2></div><div>{expandedFaqs.map(([question, answer]) => <details><summary>{question}</summary><p>{answer}</p></details>)}</div></section>
 </BaseLayout>

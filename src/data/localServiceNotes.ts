@@ -11,8 +11,8 @@ const serviceLinks = {
   '/commercial-rekeying/': 'Commercial rekeying',
   '/storefront-lock-repair/': 'Storefront lock repair',
   '/office-lock-repair/': 'Office lock repair',
-  '/landlord-rekeying/': 'Property turnover rekeying',
-  '/car-lockout/': 'Passenger-vehicle lockout',
+  '/landlord-rekeying/': 'Rekeying between tenants',
+  '/car-lockout/': 'Car lockout help',
 } as const;
 
 type ServiceHref = keyof typeof serviceLinks;
@@ -25,7 +25,7 @@ interface LocalServiceNote {
 export const localServiceNotes = {
   'Los Angeles County': {
     focus: 'Mobile locksmith coverage by address',
-    note: 'For mobile locksmith service in Los Angeles County, give Daniel the city or neighborhood, ZIP code, and type of opening. A home lockout, an office that cannot close, and keys locked in a passenger vehicle need different visit details.',
+    note: 'For mobile locksmith service in Los Angeles County, give Daniel the city or neighborhood, ZIP code, and whether it is a home, business or car. A home lockout, an office door that will not lock, and keys locked in a passenger vehicle need different visit details.',
     links: ['/house-lockout/', '/commercial-lockout/', '/car-lockout/'],
   },
   Altadena: {
@@ -100,12 +100,12 @@ export const localServiceNotes = {
   },
   Murrieta: {
     focus: 'Residential rekeying and deadbolt service',
-    note: 'For a Murrieta rekeying request, tell Daniel whether you still have a working key for each deadbolt and whether the doors use different hardware. This separates a key-control request from any deadbolt that already needs repair.',
+    note: 'For a Murrieta rekeying request, tell Daniel whether you still have a working key for each deadbolt and whether the doors use different hardware. That helps Daniel tell which locks need new keys and which need repair.',
     links: ['/residential-rekeying/', '/deadbolt-repair/'],
   },
   Perris: {
     focus: 'House and small-business lockouts',
-    note: 'For a lockout in Perris, say if it is a home, shop, or office and which door you need to use. Include the suite or entry name and tell Daniel who can meet him there so he can review the request before dispatch.',
+    note: 'For a lockout in Perris, say if it is a home, shop, or office and which door you need to use. Include the suite or entry name and tell Daniel who can meet Daniel there so he can plan the visit.',
     links: ['/house-lockout/', '/commercial-lockout/'],
   },
   Riverside: {
@@ -115,7 +115,7 @@ export const localServiceNotes = {
   },
   Temecula: {
     focus: 'Passenger-vehicle and commercial lockouts',
-    note: 'For a Temecula passenger-vehicle lockout, name the business or lot where the vehicle is parked. For a business lockout at the same property, give the suite and affected door instead so Daniel can confirm the right request.',
+    note: 'If your keys are locked inside your car in Temecula, name the business or lot where the vehicle is parked. For a business lockout at the same property, give the suite and affected door instead so Daniel can confirm the right request.',
     links: ['/car-lockout/', '/commercial-lockout/'],
   },
   Wildomar: {
@@ -125,7 +125,7 @@ export const localServiceNotes = {
   },
   'Los Feliz': {
     focus: 'Apartment lockouts and lock repair',
-    note: 'For an apartment lockout or lock repair in Los Feliz, distinguish the unit door from the gate or lobby entrance. If the key works on one but not the other, that detail helps Daniel identify which opening needs attention.',
+    note: 'For an apartment lockout or lock repair in Los Feliz, distinguish the unit door from the gate or lobby entrance. If the key works on one but not the other, that detail helps Daniel identify which door needs attention.',
     links: ['/apartment-lockout/', '/lock-repair/'],
   },
   'Silver Lake': {
@@ -145,7 +145,7 @@ export const localServiceNotes = {
   },
   'Downtown Los Angeles': {
     focus: 'Office and apartment lockouts',
-    note: 'For an office or apartment lockout in Downtown Los Angeles, include the floor, suite or unit, and building check-in instructions. Say if the affected door is inside the building so the dispatcher does not confuse it with a lobby entrance.',
+    note: 'For an office or apartment lockout in Downtown Los Angeles, include the floor, suite or unit, and building check-in instructions. Say if the affected door is inside the building so Daniel knows which entrance you mean.',
     links: ['/commercial-lockout/', '/apartment-lockout/'],
   },
   'Beverly Grove': {
