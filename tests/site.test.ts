@@ -1,3 +1,4 @@
+import {areaLabel,serviceAreaGroups,serviceAreaSchema} from '../src/data/serviceAreas';
 import {describe,expect,it} from 'vitest';import {readFileSync,existsSync,statSync} from 'node:fs';import {services,site} from '../src/data/site';import {residentialDetails,commercialDetails} from '../src/data/serviceArchitecture';
 import workerRuntime from '../worker/index';
 const read=(path:string)=>readFileSync(new URL(`../${path}`,import.meta.url),'utf8');
@@ -20,4 +21,13 @@ describe("Daniel's Lock & Key release contract",()=>{
  it('labels neighborhood maps and does not repeat the representative gallery on location pages',()=>{const layout=read('src/layouts/BaseLayout.astro');const local=read('src/components/LocationPage.astro');expect(local).toContain('headerArea={location.name}');expect(layout).toContain('headerArea ? "Mobile locksmith"');expect(local).toContain('neighborhood center, not a storefront');expect(local).not.toContain('<ServiceGallery');expect(layout).toContain('>Service Areas</a>')});
  it('retains neighborhood reference pins without publishing an arbitrary radius',()=>{const areas=read('src/pages/service-areas.astro');expect(areas).toContain('points={locations.map');expect(areas).not.toContain('radiusMeters=');expect(areas).toContain('https://www.openstreetmap.org/#map=11/34.078/-118.315')});
  it('adds structured breadcrumbs to every local page',()=>expect(read('src/components/LocationPage.astro')).toContain("'@type':'BreadcrumbList'"));
+ it('uses one matching 20-entry mobile service-area list across the site',()=>{
+   const names=serviceAreaGroups.flatMap(({areas})=>areas.map(areaLabel));
+   expect(names).toEqual(['Los Angeles County','Altadena','East Pasadena 91107','Glendale','Hollywood','North Hollywood','Pasadena','Sherman Oaks','South Pasadena 91030','Studio City','West Hollywood','French Valley','Lake Elsinore','Menifee','Moreno Valley','Murrieta','Perris','Riverside','Temecula','Wildomar']);
+   expect(serviceAreaSchema.map(x=>x.name)).toEqual(names);
+   expect(new Set(names).size).toBe(20);
+   expect(read('src/pages/service-areas.astro')).toContain('serviceAreaGroups.map');
+   expect(read('src/pages/business-information.astro')).toContain('serviceAreaGroups.map');
+   expect(read('src/layouts/BaseLayout.astro')).toContain('areaServed:serviceAreaSchema');
+ });
 });

@@ -1,4 +1,67 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';import LeafletMap from '../components/LeafletMap.astro';import {site} from '../data/site';import {findLocation,locations} from '../data/locations';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LeafletMap from '../components/LeafletMap.astro';
+import { site } from '../data/site';
+import { locations } from '../data/locations';
+import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
 ---
-<BaseLayout title="Hollywood Locksmith Service Areas | Daniel's Lock & Key" description="Service-area information for Hollywood and selected nearby Central Los Angeles communities."><section class="page-hero"><div class="shell"><p class="kicker">Exact-address confirmation</p><h1>Hollywood and selected nearby neighborhoods.</h1><p class="lede">A service area is not a storefront. Call with the exact address and requested work so coverage and current availability can be confirmed.</p></div></section><div class="section shell"><LeafletMap id="hollywood-coverage-map" eyebrow="Central Los Angeles coverage" title="Orient your call before service is confirmed." description="Pins show neighborhood centers for reference. They do not represent storefronts or a guaranteed coverage boundary." center={[34.078,-118.315]} zoom={11} points={locations.map(({lat,lon,name})=>({lat,lng:lon,label:name,description:'Neighborhood-center reference. Confirm the exact address by phone.'}))} actionHref="https://www.openstreetmap.org/#map=11/34.078/-118.315" actionLabel="Open the area map on OpenStreetMap"/></div><section class="section shell area-cards">{site.areas.map((area,i)=>{const location=findLocation(area);return <article data-reveal><span>{String(i+1).padStart(2,'0')}</span><h2>{area}</h2><p>Lockout, rekeying, and repair requests are reviewed using the exact property location, installed hardware, and authorization.</p>{location&&<a href={`/locations/${location.slug}/`}>Explore {area} service →</a>}<a href={`tel:${site.phoneHref}`}>Call Daniel to confirm →</a></article>})}</section></BaseLayout>
+<BaseLayout title="Locksmith Service Areas in Los Angeles & Riverside | Daniel's Lock & Key"
+  description="Check Daniel’s mobile locksmith coverage in Los Angeles County and selected Riverside County communities. Call with the exact address to confirm availability.">
+  <section class="page-hero">
+    <div class="shell">
+      <p class="kicker">Owner-operated mobile locksmith</p>
+      <h1 class="coverage-title">Locksmith coverage in Los Angeles and Riverside</h1>
+      <p class="lede">Daniel provides mobile locksmith service, not walk-in service. Share the exact address and what needs attention so he can confirm coverage and current availability.</p>
+      <div class="actions">
+        <a class="pill" href={'tel:' + site.phoneHref}>Call Daniel · {site.phone}</a>
+        <a class="outline" href="/contact/">Request scheduled service</a>
+      </div>
+    </div>
+  </section>
+  <section class="section shell" aria-labelledby="coverage-title">
+    <p class="kicker">Confirm your address before dispatch</p>
+    <h2 id="coverage-title">Published service areas</h2>
+    <div class="coverage-regions">
+      {serviceAreaGroups.map((group) => (
+        <section class="coverage-region" aria-labelledby={group.id + '-coverage'}>
+          <h3 id={group.id + '-coverage'}>{group.title}</h3>
+          <ul class="coverage-list">
+            {group.areas.map((area) => <li>{areaLabel(area)}</li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </section>
+  <div class="section shell">
+    <LeafletMap id="hollywood-coverage-map" eyebrow="Central Los Angeles neighborhood guides"
+      title="Find the neighborhood before you call."
+      description="Pins show neighborhood centers for the local guides below. They do not represent storefronts or a coverage boundary."
+      center={[34.078,-118.315]} zoom={11}
+      points={locations.map(({lat,lon,name})=>({lat,lng:lon,label:name,description:'Neighborhood-center reference. Confirm the exact address by phone.'}))}
+      actionHref="https://www.openstreetmap.org/#map=11/34.078/-118.315"
+      actionLabel="Open the area map on OpenStreetMap"/>
+  </div>
+  <section class="section shell" aria-labelledby="guides-title">
+    <h2 id="guides-title">Central Los Angeles neighborhood guides</h2>
+    <div class="area-cards">
+      {locations.map(({ name, slug }, i) => (
+        <article data-reveal>
+          <span>{String(i + 1).padStart(2, '0')}</span>
+          <h3>{name}</h3>
+          <p>See what details to have ready when calling about a lockout, rekey, or lock repair.</p>
+          <a href={'/locations/' + slug + '/'}>Explore {name} service →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .coverage-title { font-size: clamp(2rem, 5.5vw, 3.5rem); max-width: 23ch; text-wrap: balance; }
+  .coverage-regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+  .coverage-region { padding: clamp(1rem, 3vw, 1.65rem); border: 1px solid #cbd5e1; border-radius: 1rem; background: #fff; }
+  .coverage-region h3 { margin-top: 0; }
+  .coverage-list { display: grid; gap: .45rem; margin: 0; padding-left: 1.2rem; }
+  .area-cards { margin-top: 1rem; }
+  .area-cards h3 { margin: .45rem 0; }
+  @media (max-width: 700px) { .coverage-regions { grid-template-columns: 1fr; } }
+</style>
