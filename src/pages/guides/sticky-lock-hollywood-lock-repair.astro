@@ -1,11 +1,16 @@
 ---
+import CallFirstBanner from '../../components/CallFirstBanner.astro';
+import NamedExample from '../../components/NamedExample.astro';import {media} from '../../data/serviceMedia';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {site} from '../../data/site';
 ---
 <BaseLayout title="Sticky Lock in Hollywood? What a Locksmith May Check" description="A sticky lock can come from alignment, worn hardware, or cylinder issues. Learn what a locksmith may inspect before replacing parts.">
-  <section class="page-hero"><div class="shell"><p class="kicker">Hollywood lock repair</p><h1>Sticky lock in Hollywood? What a locksmith may check.</h1></div></section>
+  <CallFirstBanner>
+<p class="kicker">Hollywood lock repair</p>
+<h1>Sticky lock in Hollywood? What a locksmith may check.</h1>
+</CallFirstBanner>
   <section class="section shell detail"><div>
-    <figure class="content-photo"><img src="/images/guides/sticky-lock-hollywood-lock-repair.webp" alt="Close-up of a residential door lock and latch" width="1024" height="1024" loading="eager" /><figcaption>A sticky lock can point to door alignment, latch fit, cylinder condition, or worn hardware.</figcaption></figure>
+    <NamedExample image={media.latch} loading="eager" label="A sticky lock can point to door alignment, latch fit, cylinder condition or worn hardware." />
     <p>If you can turn the key with the door open but not when it is shut, tell Daniel. The door or latch may be out of line, and you may not need a new lock.</p>
     <h2>Quick answer</h2>
     <p>If a lock is sticking, avoid forcing the key or handle. The issue may come from the door, strike plate, latch, cylinder, or worn hardware. A locksmith can check the lock and door alignment before recommending repair or replacement.</p>

@@ -1,4 +1,7 @@
 ---
+import CallFirstBanner from './CallFirstBanner.astro';
+import NamedExample from './NamedExample.astro';
+import {media, photoForService} from '../data/serviceMedia';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { areaLandingPath, type AreaLanding } from '../data/areaLandings';
 import { getLocalServiceLabel, getLocalServiceNote } from '../data/localServiceNotes';
@@ -10,6 +13,7 @@ const name = areaLabel(landing);
 const path = areaLandingPath(landing.name)!;
 const url = new URL(path, site.domain).href;
 const serviceNote = getLocalServiceNote(landing.name);
+const areaPhoto = serviceNote?.links.map(photoForService).find(Boolean) ?? media.entry;
 const related = landing.nearby.flatMap((area) => {
   const href = areaLandingPath(area);
   return href ? [{ area, href }] : [];
@@ -38,38 +42,32 @@ const schema = [
   canonical={path}
   headerArea={landing.name}
   {schema}
+  bannerPhoto={areaPhoto}
 >
-  <section class="local-hero area-landing-hero">
-    <div class="shell area-hero-grid">
-      <div>
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <CallFirstBanner {areaPhoto}>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
           <a href="/">Home</a><span aria-hidden="true">/</span>
           <a href="/service-areas/">Service areas</a><span aria-hidden="true">/</span>
           <span aria-current="page">{name}</span>
         </nav>
-        <p class="kicker">Daniel’s mobile service · {landing.region}</p>
-        <h1>Mobile locksmith in {name}</h1>
-        <p class="lede">{landing.lede}</p>
-        <div class="actions">
-          <a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel · {site.phone}</a>
-          <a class="outline" href="/contact/#request">Request a rekey or repair</a>
-        </div>
-      </div>
-      <aside class="map-card area-visit" aria-label="What to have ready">
+<p class="kicker">Daniel’s mobile service · {landing.region}</p>
+<h1>Mobile locksmith in {name}</h1>
+<p class="lede">{landing.lede}</p>
+</CallFirstBanner>
+<section class="section shell saved-area-context"><aside class="map-card area-visit" aria-label="What to have ready">
         <h2>What to have ready</h2>
         <ul class="check-list">
           {landing.checklist.map((item) => <li>{item}</li>)}
         </ul>
         <p>Daniel comes to you. Call with your address to confirm availability; there is no walk-in shop.</p>
-      </aside>
-    </div>
-  </section>
+      </aside></section>
 
   <section class="section shell area-main">
     <div>
       <h2>{landing.heading}</h2>
       <p>{landing.advice}</p>
       {landing.reference && <p><a href={landing.reference.href}>{landing.reference.label}</a></p>}
+      <NamedExample image={areaPhoto}/>
     </div>
     {serviceNote && <div class="area-service-panel">
       <h2>Find the right service</h2>

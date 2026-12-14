@@ -1,0 +1,246 @@
+---
+import {site} from '../data/site';
+import {getBannerSlides, getBannerSummary} from '../data/bannerSlides';
+import type {ServiceMedia} from '../data/serviceMedia';
+
+interface Props { areaPhoto?: ServiceMedia; requestHref?: string | null; }
+const { areaPhoto, requestHref = '/contact/#request' } = Astro.props;
+const slides = getBannerSlides(Astro.url.pathname, areaPhoto);
+const summary = getBannerSummary(Astro.url.pathname);
+const hasPhoto = slides.some(slide => Boolean(slide.photo));
+const version = (key:string, width:number, illustrative:boolean) =>
+  `/images/${illustrative?'illustrations':'named-banner'}/${key}-${width}.webp`;
+const photoSizes = '(max-width: 740px) 100vw, 70vw';
+---
+<section class:list={['call-first-banner', {'has-photo': hasPhoto}]} aria-label="Locksmith service" >
+  <div class="shell banner-intro">
+    <div class="banner-copy"><slot /></div>
+    <p class="banner-summary">{summary}</p>
+    <div class="banner-action">
+      <a class="pill banner-call" href={`tel:${site.phoneHref}`}><span aria-hidden="true">☎</span> Call Daniel · {site.phone}</a>
+      <div class="banner-support-desktop">
+        <p class="banner-call-guidance">Calling is the fastest way to check availability and arrange a technician visit.</p>
+        {requestHref && <a class="banner-form-link" href={requestHref}>Request non-urgent service</a>}
+      </div>
+    </div>
+  </div>
+  {slides.length > 0 && <div class="banner-stage" data-daniel-carousel role="group" aria-roledescription="carousel" aria-label="Service highlights">
+    <div class="banner-panels">
+      {slides.map((slide, i) => {
+        const illustrative = Boolean(slide.illustrative);
+        const widths = illustrative ? [480,960,1280] : [640,1120];
+        const attributes = slide.photo ? {
+          src: version(slide.photo.key,widths[0],illustrative),
+          srcset: widths.map(width=>`${version(slide.photo!.key,width,illustrative)} ${width}w`).join(', '),
+          sizes: photoSizes,
+          width: illustrative ? 1280 : 1120,
+          height: illustrative ? 720 : 525,
+          alt: slide.photo.alt,
+        } : null;
+        return <article data-daniel-slide hidden={i !== 0} class:list={['banner-slide', {'photo-slide': Boolean(slide.photo)}]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          {attributes && <div class="banner-photo" data-banner-photo>
+            {i === 0 ? <img {...attributes} fetchpriority="high" decoding="async" loading="eager"/> : <template data-banner-src><img {...attributes} decoding="async"/></template>}
+            {illustrative && <span class="banner-image-label">Illustrative image</span>}
+          </div>}
+          <div class="shell banner-caption-wrap"><div class="banner-caption">
+            <p class="banner-eyebrow">{illustrative ? 'Passenger car lockout' : slide.photo ? 'Door hardware example' : 'Before you call'}</p>
+            <h2>{slide.heading}</h2><p>{slide.note}</p>
+          </div></div>
+        </article>;
+      })}
+    </div>
+    {slides.length > 1 && <div class="shell banner-controls" data-banner-controls hidden>
+      <button data-banner-back type="button" aria-label="Previous slide">‹</button>
+      <span aria-hidden="true" data-banner-count>1 / {slides.length}</span>
+      <button data-banner-forward type="button" aria-label="Next slide">›</button>
+      <button data-banner-motion class="banner-motion" aria-label="Pause slideshow" type="button">Pause</button>
+      <span class="banner-sr" data-banner-status aria-live="polite"></span>
+    </div>}
+  </div>}
+  <div class="shell banner-support-mobile">
+    <p class="banner-call-guidance">Calling is the fastest way to check availability and arrange a technician visit.</p>
+    {requestHref && <a class="banner-form-link" href={requestHref}>Request non-urgent service</a>}
+  </div>
+</section>
+<style>
+  .call-first-banner{position:relative;isolation:isolate;background:#071f40;color:#fff;overflow:hidden;display:grid;grid-template-rows:minmax(0,auto) minmax(15rem,auto);min-height:clamp(30rem,39vw,38rem);min-width:0}
+  .banner-intro{z-index:2;position:relative;margin-top:0;padding-top:clamp(1.3rem,3vw,3.3rem);pointer-events:none;grid-area:1 / 1;align-self:start}
+  .banner-copy,.banner-action{max-width:min(46vw,570px);pointer-events:auto;text-shadow:0 1px 12px #041c36}
+  .banner-copy :global(h1){color:#fff;font-size:clamp(2.15rem,4.4vw,4.45rem)!important;line-height:1.04;letter-spacing:-.035em;margin:0 0 .75rem;text-wrap:balance}
+  .banner-copy :global(.kicker){color:#a8d3ff;margin:0 0 .62rem}
+  .banner-copy :global(.breadcrumbs){color:#e8f4ff;margin:0 0 .55rem}
+  .banner-copy :global(.breadcrumbs a){color:#edf7ff}
+  .banner-copy :global(.lede){color:#eef6ff!important;max-width:49ch;margin:0 0 1rem;font-size:clamp(.97rem,1.45vw,1.16rem);line-height:1.45}
+  .banner-action{display:flex;align-items:flex-start;flex-direction:column}
+  .banner-support-desktop{display:contents}
+  .banner-summary,.banner-support-mobile{display:none}
+  .banner-call.pill{background:#f7ce24!important;color:#10284a!important;border:1px solid #f7ce24!important;text-shadow:none;font-weight:850;min-height:49px;font-size:1.02rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;white-space:normal}
+  .banner-call.pill:hover{background:#ffe16c!important;color:#10284a!important}
+  .banner-call-guidance{color:#eff6ff;font-size:.91rem;line-height:1.4;margin:.55rem 0 .12rem;max-width:34ch}
+  .banner-form-link{color:#d6e7f9;text-decoration:underline;text-underline-offset:3px;padding-block:.25rem;font-size:.84rem}
+  .banner-stage{display:contents}
+  .banner-panels{display:grid;grid-area:1 / 1 / 3 / 2}
+  .banner-slide{position:relative;display:flex;align-items:flex-end;padding-bottom:4.25rem;grid-area:1/1;min-width:0;background:radial-gradient(ellipse at 91% 74%,#153a60,#071f40 63%)}
+  .banner-slide[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
+  .banner-photo{position:absolute;inset:0 0 0 31%;background:#0d2849;overflow:hidden}
+  .banner-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% center}
+  .banner-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071f40 0%,rgba(7,31,64,.97) 10%,rgba(7,31,64,.83) 23%,rgba(7,31,64,.35) 47%,transparent 69%);pointer-events:none}
+  .banner-image-label{
+    position:absolute;z-index:1;top:1rem;right:1rem;
+    padding:.3rem .58rem;border:1px solid #b5c7db;border-radius:.3rem;
+    background:#102640;color:#fff;font:700 .72rem/1.2 system-ui,sans-serif;
+    white-space:nowrap;
+  }
+  .banner-caption-wrap{position:relative}
+  .banner-caption{max-width:min(45vw,540px);color:#f4f8fd;border-left:2px solid #ffdc52;padding-left:.85rem}
+  .banner-eyebrow{font-size:.68rem;line-height:1.2;text-transform:uppercase;letter-spacing:.13em;color:#b4d2ee;font-weight:800;margin-bottom:.2rem}
+  .banner-caption h2{font-size:clamp(1.05rem,1.9vw,1.58rem);margin:0 0 .22rem;line-height:1.13;color:white}
+  .banner-caption p:last-child{margin:0;font-size:.9rem;line-height:1.4}
+  .banner-controls{position:absolute;z-index:3;bottom:.6rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.42rem;pointer-events:none}
+  .banner-controls[hidden]{display:none}
+  .banner-controls button{pointer-events:auto;min-width:44px;min-height:44px;border:1px solid #7e9bb6;border-radius:.45rem;background:#0e2a4a;color:white;font-size:1.25rem;cursor:pointer}
+  .banner-controls button:hover{background:#234974}
+  .banner-controls .banner-motion{font-size:.76rem;margin-left:.2rem;padding-inline:.6rem}
+  .banner-controls [data-banner-count]{padding-inline:.12rem;color:#e3eef9;min-width:2.7em;text-align:center;font-size:.8rem}
+  .banner-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .banner-controls button:focus-visible,.banner-action a:focus-visible{outline:2px solid #f9dd6c;outline-offset:3px}
+  @media(max-width: 740px){
+    .call-first-banner{--banner-gutter:clamp(1rem,5.12vw,1.3rem);grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,auto);min-height:0}
+    .banner-intro,.banner-copy,.banner-action{display:contents}
+    .banner-copy :global(.breadcrumbs),.banner-copy :global(.kicker),.banner-support-desktop{display:none}
+    .banner-copy :global(h1){
+      grid-area:1/1;justify-self:start;width:calc(100% - 2 * var(--banner-gutter));max-width:19ch;
+      font-size:clamp(1.55rem,6.55vw,2.6rem)!important;line-height:1.06;
+      margin:.9rem var(--banner-gutter) .28rem;text-wrap:balance;
+    }
+    .banner-summary{
+      display:block;grid-area:2/1;margin:0 var(--banner-gutter) .62rem;color:#e8f3fe;
+      font-size:clamp(.85rem,2.9vw,1.04rem);line-height:1.28;
+    }
+    .banner-call.pill{
+      grid-area:3/1;justify-self:start;margin:0 var(--banner-gutter) .72rem;
+      font-size:.97rem;min-height:46px;padding:.5rem .86rem;
+    }
+    .banner-stage{
+      grid-area:4/1;display:grid;position:relative;min-width:0;background:#0a2547;
+      grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto auto auto;
+    }
+    .banner-stage:has(.banner-controls[hidden]){grid-template-columns:minmax(0,1fr) auto}
+    .banner-panels{grid-area:1/1/4/3;grid-template-columns:subgrid;grid-template-rows:subgrid}
+    .banner-slide,.banner-slide[hidden]{
+      grid-area:1/1/4/3;display:grid!important;grid-template-columns:subgrid;grid-template-rows:subgrid;
+      align-items:center;background:none;padding:0;min-width:0
+    }
+    .banner-photo{
+      grid-area:1/1/2/3;position:relative;inset:auto;aspect-ratio:1.72;
+      width:100%;max-height:23rem;align-self:stretch;
+    }
+    .banner-photo::after{background:linear-gradient(0deg,rgba(7,31,64,.16),transparent 24%)}
+    .banner-image-label{top:.55rem;right:var(--banner-gutter)}
+    .banner-caption-wrap,.banner-caption{display:contents}
+    .banner-eyebrow{display:none}
+    .banner-caption h2{
+      grid-area:2/1;align-self:center;margin:.5rem .3rem .5rem var(--banner-gutter);
+      border-left:2px solid #ffdc52;padding-left:.48rem;
+      font-size:clamp(.95rem,3.65vw,1.125rem)!important;line-height:1.19;
+    }
+    .banner-caption p:last-child{
+      grid-area:3/1/4/3;margin:0 var(--banner-gutter) .76rem;color:#d8e9fb;
+      font-size:.84rem;line-height:1.4;
+    }
+    .banner-controls{
+      position:relative;left:auto;bottom:auto;transform:none;grid-area:2/2;align-self:center;
+      width:auto;margin:.25rem var(--banner-gutter) .25rem 0;gap:.14rem;
+    }
+    .banner-controls button{border-color:#58748e;border-radius:.43rem;min-width:44px;min-height:44px}
+    .banner-controls .banner-motion{margin-left:.12rem;padding-inline:.12rem;font-size:.65rem}
+    .banner-controls [data-banner-count]{min-width:1.93em;padding:0;font-size:.7rem}
+    .banner-copy :global(.lede){
+      grid-area:5/1;margin:.65rem var(--banner-gutter) 0;color:#d5e5f4!important;
+      font-size:.83rem;line-height:1.36;max-width:66ch;
+    }
+    .banner-support-mobile{display:block;grid-area:6/1;width:calc(100% - 2 * var(--banner-gutter));margin:.55rem auto .85rem}
+    .banner-support-mobile .banner-call-guidance{font-size:.8rem;line-height:1.4;margin:0 0 .08rem;color:#eef6ff}
+    .banner-support-mobile .banner-form-link{display:inline-flex;align-items:center;min-height:44px;padding:.14rem 0;font-size:.8rem}
+    .banner-support-mobile .banner-form-link:focus-visible{outline:2px solid #f9dd6c;outline-offset:3px}
+    .call-first-banner:not(.has-photo) .banner-caption h2{margin-top:.52rem}
+    :global(html.daniel-banner-call-visible .floating-call:not(:focus)){visibility:hidden}
+    @supports not (grid-template-rows: subgrid){
+      .banner-stage,.banner-stage:has(.banner-controls[hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+      .banner-panels{grid-area:1/1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+      .banner-slide,.banner-slide[hidden]{grid-area:1/1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
+      .banner-photo,.banner-caption h2,.banner-caption p:last-child{grid-area:auto}
+      .banner-controls{grid-area:2/1;justify-self:start;margin-inline:var(--banner-gutter)}
+    }
+  }
+</style>
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const bannerCall=document.querySelector<HTMLElement>('.banner-call');
+if (bannerCall && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([entry])=>{
+    document.documentElement.classList.toggle('daniel-banner-call-visible',(entry?.intersectionRatio ?? 0)>=.65);
+  },{threshold:.65}).observe(bannerCall);
+}
+document.querySelectorAll<HTMLElement>('[data-daniel-carousel]').forEach(root => {
+  const list = [...root.querySelectorAll<HTMLElement>('[data-daniel-slide]')];
+  const controls = root.querySelector<HTMLElement>('[data-banner-controls]');
+  if (!controls || list.length < 2) return;
+  let index=0, visible=true, hovering=false, playing=false;
+  let timer: number | undefined;
+  let playingAtPointerDown: boolean | undefined;
+  const counter=root.querySelector<HTMLElement>('[data-banner-count]');
+  const status=root.querySelector<HTMLElement>('[data-banner-status]');
+  const play=root.querySelector<HTMLButtonElement>('[data-banner-motion]');
+  const motionReduce=()=>reduce.matches || document.documentElement.classList.contains('a11y-reduce-motion');
+  const show=(next:number, manual=false)=>{
+    index=(next+list.length)%list.length;
+    list.forEach((node,i)=>{
+      const active=i===index;
+      node.hidden=!active;
+      node.inert=!active;
+      node.setAttribute('aria-hidden',String(!active));
+      if (!active) return;
+      const content=node.querySelector<HTMLTemplateElement>('[data-banner-src]');
+      if(content) content.replaceWith(content.content.cloneNode(true));
+    });
+    if(counter) counter.textContent=`${index+1} / ${list.length}`;
+    if (manual && status) status.textContent=`Slide ${index+1} of ${list.length}: ${list[index]?.querySelector('h2')?.textContent ?? ''}`;
+  };
+  const sync=()=>{
+    clearTimeout(timer);
+    if (play) {play.textContent=playing?'Pause':'Play'; play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');}
+    if(playing&&visible&&!document.hidden&&!hovering&&!motionReduce()) timer=window.setTimeout(()=>{show(index+1);sync();},8500);
+  };
+  const step=(next:number)=>{playing=false;show(next,true);sync();};
+  root.querySelector('[data-banner-back]')?.addEventListener('click',()=>step(index-1));
+  root.querySelector('[data-banner-forward]')?.addEventListener('click',()=>step(index+1));
+  play?.addEventListener('pointerdown',()=>{ playingAtPointerDown=playing; });
+  play?.addEventListener('pointercancel',()=>{ playingAtPointerDown=undefined; });
+  play?.addEventListener('click',event=>{
+    const wasPlaying=event.detail && playingAtPointerDown!==undefined?playingAtPointerDown:playing;
+    playingAtPointerDown=undefined;
+    playing=!motionReduce()&&!wasPlaying;
+    sync();
+  });
+  controls.addEventListener('keydown',ev=>{
+    if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
+    ev.preventDefault();
+    step(ev.key==='Home'?0:ev.key==='End'?list.length-1:ev.key==='ArrowLeft'?index-1:index+1);
+  });
+  root.closest('.call-first-banner')?.addEventListener('focusin',()=>{playing=false;sync();});
+  root.closest('.call-first-banner')?.addEventListener('mouseenter',()=>{hovering=true;sync();});
+  root.closest('.call-first-banner')?.addEventListener('mouseleave',()=>{hovering=false;sync();});
+  document.addEventListener('visibilitychange',sync);
+  const onPreference=()=>{
+    if(motionReduce()) playing=false;
+    if(play) play.hidden=motionReduce();
+    sync();
+  };
+  reduce.addEventListener('change',onPreference);
+  new MutationObserver(onPreference).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=Boolean(entry?.isIntersecting);sync();},{threshold:.25}).observe(root.querySelector('.banner-panels') ?? root);
+  playing=!motionReduce();
+  controls.hidden=false;show(0);onPreference();
+});
+</script>

@@ -1,0 +1,10 @@
+---
+import type { ServiceMedia } from '../data/serviceMedia';
+interface Props { image: ServiceMedia; sizes: string; class?: string; loading?: 'eager' | 'lazy'; }
+const { image, sizes, class: className, loading = 'lazy' } = Astro.props;
+const root = `/images/named-gallery/${image.key}`;
+---
+<picture class={className}>
+  <img src={`${root}-480.webp`} srcset={`${root}-480.webp 480w, ${root}-960.webp 960w`}
+    {sizes} alt={image.alt} width="960" height="720" {loading} decoding="async" />
+</picture>

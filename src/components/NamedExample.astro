@@ -1,0 +1,21 @@
+---
+import NamedPhoto from './NamedPhoto.astro';
+import type { ServiceMedia } from '../data/serviceMedia';
+interface Props {
+  image: ServiceMedia;
+  label?: string;
+  loading?: 'eager' | 'lazy';
+  sizes?: string;
+}
+const { image, label, sizes = '(max-width: 800px) calc(100vw - 40px), 530px', loading = 'lazy' } = Astro.props;
+---
+<figure class="named-example">
+  <NamedPhoto image={image} {sizes} {loading} />
+  <figcaption>{label ?? image.caption}</figcaption>
+</figure>
+<style>
+  .named-example { margin: 1.25rem 0 0; border: 1px solid #cbd5e1; border-radius: .9rem; overflow: hidden; background: #f4f8ff; max-width: 34rem; }
+  .named-example :global(picture), .named-example :global(img) { display: block; width: 100%; }
+  .named-example :global(img) { height: auto; }
+  .named-example figcaption { padding: .65rem .85rem; color: #00296b; font-size: .92rem; line-height: 1.4; }
+</style>

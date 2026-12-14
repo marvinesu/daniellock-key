@@ -1,7 +1,7 @@
 ---
+import CallFirstBanner from '../components/CallFirstBanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LeafletMap from '../components/LeafletMap.astro';
-import { site } from '../data/site';
 import { locations } from '../data/locations';
 import { areaLandingPath } from '../data/areaLandings';
 import { getLocalServiceLabel, getLocalServiceNote } from '../data/localServiceNotes';
@@ -9,17 +9,11 @@ import { areaLabel, serviceAreaGroups } from '../data/serviceAreas';
 ---
 <BaseLayout title="Locksmith Service Areas in Los Angeles & Riverside | Daniel's Lock & Key"
   description="Check Daniel’s mobile locksmith coverage in Los Angeles County and selected Riverside County communities. Call with the exact address to confirm availability.">
-  <section class="page-hero">
-    <div class="shell">
-      <p class="kicker">Owner-operated mobile locksmith</p>
-      <h1 class="coverage-title">Locksmith coverage in Los Angeles and Riverside</h1>
-      <p class="lede">Daniel comes to your home, business or parked car. Find your area below, then call with your address to check availability.</p>
-      <div class="actions">
-        <a class="pill" href={'tel:' + site.phoneHref}>Call Daniel · {site.phone}</a>
-        <a class="outline" href="/contact/">Request a rekey or repair</a>
-      </div>
-    </div>
-  </section>
+  <CallFirstBanner>
+<p class="kicker">Owner-operated mobile locksmith</p>
+<h1 class="coverage-title">Locksmith coverage in Los Angeles and Riverside</h1>
+<p class="lede">Daniel comes to your home, business or parked car. Find your area below, then call with your address to check availability.</p>
+</CallFirstBanner>
   <section class="section shell" aria-labelledby="coverage-title">
     <p class="kicker">Mobile service by address</p>
     <h2 id="coverage-title">Cities and neighborhoods Daniel serves</h2>

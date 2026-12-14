@@ -1,4 +1,11 @@
 ---
+import CallFirstBanner from '../components/CallFirstBanner.astro';
+import NamedExample from '../components/NamedExample.astro';import {media} from '../data/serviceMedia';
 import BaseLayout from '../layouts/BaseLayout.astro';import {site} from '../data/site';
 ---
-<BaseLayout title="Locksmith Hollywood CA | Daniel's Lock & Key" description="Mobile locksmith service in Hollywood for house, apartment, business and car lockouts, plus residential and commercial rekeying and lock repair." canonical="/hollywood/"><section class="page-hero"><div class="shell narrow"><p class="kicker">Daniel comes to you</p><h1>Mobile locksmith help in Hollywood</h1><p class="lede">Call Daniel if you are locked out of your home, shop or car. For a move, a change of tenants or a sticking lock, ask about a scheduled visit.</p><div class="actions"><a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel · {site.phone}</a><a class="outline" href="/all-services/">Explore services</a></div></div></section><section class="section shell service-detail"><div><h2>Other areas Daniel serves</h2><p>See the <a href="/service-areas/">service area list</a> for neighboring communities. Call with your address to confirm availability.</p></div><aside><h2>License information</h2><p>{site.license}</p><p>Daniel comes to your address. There is no walk-in shop.</p></aside></section></BaseLayout>
+<BaseLayout title="Locksmith Hollywood CA | Daniel's Lock & Key" description="Mobile locksmith service in Hollywood for house, apartment, business and car lockouts, plus residential and commercial rekeying and lock repair." canonical="/hollywood/"><CallFirstBanner>
+<p class="kicker">Daniel comes to you</p>
+<h1>Mobile locksmith help in Hollywood</h1>
+<p class="lede">Call Daniel if you are locked out of your home, shop or car. For a move, a change of tenants or a sticking lock, ask about a scheduled visit.</p>
+</CallFirstBanner>
+<div class="shell below-banner-link"><a href="/all-services/">Explore services →</a></div><section class="section shell service-detail"><div><h2>Other areas Daniel serves</h2><NamedExample image={media.entry}/><p>See the <a href="/service-areas/">service area list</a> for neighboring communities. Call with your address to confirm availability.</p></div><aside><h2>License information</h2><p>{site.license}</p><p>Daniel comes to your address. There is no walk-in shop.</p></aside></section></BaseLayout>

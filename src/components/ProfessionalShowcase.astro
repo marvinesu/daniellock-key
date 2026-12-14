@@ -1,3 +1,7 @@
+---
+import {media} from '../data/serviceMedia';
+import NamedPhoto from './NamedPhoto.astro';
+---
 <section class="professional-showcase" aria-labelledby="professional-showcase-title">
   <div class="shell professional-showcase-grid">
     <div class="professional-showcase-copy" data-reveal>
@@ -8,26 +12,8 @@
       <a class="outline" href="/all-services/">See Daniel's services</a>
     </div>
     <div class="professional-showcase-media">
-      <figure class="professional-showcase-primary"><img
-        src="/images/client-gallery/interior-deadbolt-thumbturn-480.webp"
-        srcset="/images/client-gallery/interior-deadbolt-thumbturn-480.webp 480w, /images/client-gallery/interior-deadbolt-thumbturn-900.webp 900w"
-        sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 800px) 45vw, 350px"
-        width="480"
-        height="640"
-        loading="lazy"
-        decoding="async"
-        alt="Brass thumbturn on the inside of a deadbolt"
-      /><figcaption>Inside of a deadbolt</figcaption></figure>
-      <figure><img
-        src="/images/client-gallery/brass-entry-handle-480.webp"
-        srcset="/images/client-gallery/brass-entry-handle-480.webp 480w, /images/client-gallery/brass-entry-handle-900.webp 900w"
-        sizes="(max-width: 520px) calc(100vw - 40px), (max-width: 800px) 45vw, 350px"
-        width="480"
-        height="640"
-        loading="lazy"
-        decoding="async"
-        alt="Traditional brass entry handle on a white door"
-      /><figcaption>Traditional brass entry hardware</figcaption></figure>
+      <figure class="professional-showcase-primary"><NamedPhoto image={media.smart} sizes="(max-width: 760px) calc(100vw - 40px), 460px"/><figcaption>Electronic deadbolt</figcaption></figure>
+      <figure><NamedPhoto image={media.interior} sizes="(max-width: 760px) calc(100vw - 40px), 260px"/><figcaption>Traditional brass thumbturn</figcaption></figure>
     </div>
   </div>
 </section>
