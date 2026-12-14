@@ -2,7 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';import LeadForm from '../components/LeadForm.astro';import HomeCoverageMap from '../components/HomeCoverageMap.astro';import ProfessionalShowcase from '../components/ProfessionalShowcase.astro';import {site,services,faqs,canonicalServicePath} from '../data/site';import {orderedMedia} from '../data/serviceMedia';const schema=[{"@type":"FAQPage",mainEntity:faqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}];
 ---
 <BaseLayout title="Hollywood Locksmith | Daniel's Lock & Key" description="Call Daniel for mobile locksmith help in Hollywood: home, business and car lockouts, lock repair and rekeying. Request a repair or rekey online." {schema}>
-<section class="hero"><div class="shell hero-grid"><div><p class="kicker">Mobile locksmith service in Los Angeles</p><h1 class="home-hero-title">Mobile Locksmith<br />in Hollywood</h1><p class="home-hero-tagline">Talk directly with Daniel, the owner.</p><p class="lede">Locked out of your home, business or car? Call Daniel. If you need your locks rekeyed or a door lock repaired, you can request a visit online.</p><div class="actions"><a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel · {site.phone}</a><a class="outline" href="#request">Request a rekey or repair</a></div><small>Tell Daniel where you are so he can check whether he can help today.</small></div><div class="hero-art" aria-label="Abstract key and doorway illustration"><div class="sun"></div><div class="door"><span></span></div><p>Know what the work involves before you say yes.</p></div></div></section>
+<section class="hero"><div class="shell hero-grid"><div><p class="kicker">Mobile locksmith service in Los Angeles</p><h1 class="home-hero-title">Mobile Locksmith<br />in Hollywood</h1><p class="home-hero-tagline">Talk directly with Daniel, the owner.</p><p class="lede">Locked out of your home, business or car? Call Daniel. If you need your locks rekeyed or a door lock repaired, you can request a visit online.</p><div class="actions"><a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel · {site.phone}</a><a class="outline" href="#request">Request a rekey or repair</a></div><small>Tell Daniel where you are so he can check whether he can help today.</small></div><figure class="client-hero-portrait">
+  <img
+    src="/images/client-gallery/locksmith-at-door-480.webp"
+    srcset="/images/client-gallery/locksmith-at-door-480.webp 480w, /images/client-gallery/locksmith-at-door-960.webp 960w"
+    sizes="(max-width: 800px) min(100vw - 40px, 352px), (max-width: 1200px) 43vw, 500px"
+    width="960"
+    height="960"
+    fetchpriority="high"
+    decoding="async"
+    alt="Gaby using a drill beside a door"
+  />
+  <figcaption>Gaby, locksmith technician</figcaption>
+</figure></div></section>
 <section class="situation"><div class="shell"><p>What do you need help with?</p><div><a href={canonicalServicePath(services[0].slug)}>Home lockout <span>→</span></a><a href={canonicalServicePath(services[1].slug)}>Rekey my locks <span>→</span></a><a href={canonicalServicePath(services[2].slug)}>Lock is not working <span>→</span></a><a href={canonicalServicePath(services[5].slug)}>Keys locked in car <span>→</span></a></div></div></section>
 <ProfessionalShowcase />
 <section class="section shell" id="services"><div class="heading"><h2>Locksmith services for homes and businesses</h2><p>Choose the service that fits. If you are not sure whether to rekey or repair, tell Daniel what the lock is doing.</p></div><div class="service-list service-list-with-media">{services.map((s,i)=>{const image=orderedMedia(s.slug==='landlord-rekeying'?'apartment':s.slug)[0];return <article data-reveal><picture class="service-card-media"><img src={`/images/services/${image.key}-sm.webp`} srcset={`/images/services/${image.key}-sm.webp 768w, /images/services/${image.key}.webp 1280w`} sizes="(max-width: 800px) calc(100vw - 40px), 230px" width="1280" height="720" loading="lazy" decoding="async" alt={image.alt}></picture><span>{String(i+1).padStart(2,'0')}</span><div><p>{s.type}</p><h3>{s.title}</h3><p>{s.short}</p></div><a href={canonicalServicePath(s.slug)}>Learn more →</a></article>})}</div></section>
@@ -14,6 +26,55 @@ import BaseLayout from '../layouts/BaseLayout.astro';import LeadForm from '../co
 <section class="request" id="request"><div class="shell request-grid"><div><p class="kicker">Scheduled work</p><h2>Request a rekey or lock repair</h2><p>Use this form for planned rekeys, lock repairs and work between tenants. Locked out right now? Call Daniel instead.</p></div><LeadForm/></div></section>
 </BaseLayout>
 <style>
+  .client-hero-portrait {
+    position: relative;
+    display: grid;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 32rem;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #18283c;
+    box-shadow: 0 16px 40px rgba(0, 29, 78, .25);
+  }
+  .client-hero-portrait img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+  .client-hero-portrait figcaption {
+    position: absolute;
+    margin: 0;
+    left: .8rem;
+    bottom: .8rem;
+    max-width: calc(100% - 1.6rem);
+    padding: .5rem .75rem;
+    background: #102a4c;
+    color: #fff;
+    border-radius: 6px;
+    font-size: .875rem;
+    font-weight: 700;
+  }
+  @media (max-width: 800px) {
+    .hero { padding-block: clamp(1.5rem, 6vw, 2.5rem) 2.25rem; }
+    .hero .hero-grid { gap: 1.5rem; }
+    .hero .actions { margin-block: 1.15rem; }
+    .hero .lede { line-height: 1.48; }
+    .client-hero-portrait figcaption {
+      inset: .6rem .6rem auto auto;
+    }
+    .client-hero-portrait {
+      justify-self: center;
+      max-width: 22rem;
+      aspect-ratio: 4 / 3;
+    }
+  }
   .hero .home-hero-title {
     margin-bottom: .45rem;
   }
