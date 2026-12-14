@@ -25,7 +25,7 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
     </div>
   </div>
   {slides.length > 0 && <div class="banner-stage" data-daniel-carousel role="group" aria-roledescription="carousel" aria-label="Service highlights">
-    <div class="banner-panels">
+    <div class="banner-panels" data-banner-panels role="group" aria-label="Service highlight slides">
       {slides.map((slide, i) => {
         const illustrative = Boolean(slide.illustrative);
         const widths = illustrative ? [480,960,1280] : [640,1120];
@@ -40,22 +40,24 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
         return <article data-daniel-slide hidden={i !== 0} class:list={['banner-slide', {'photo-slide': Boolean(slide.photo)}]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
           {attributes && <div class="banner-photo" data-banner-photo>
             {i === 0 ? <img {...attributes} fetchpriority="high" decoding="async" loading="eager"/> : <template data-banner-src><img {...attributes} decoding="async"/></template>}
-            {illustrative && <span class="banner-image-label">Illustrative image</span>}
+            {illustrative && <span class="banner-image-label">Illustration</span>}
           </div>}
           <div class="shell banner-caption-wrap"><div class="banner-caption">
-            <p class="banner-eyebrow">{illustrative ? 'Passenger car lockout' : slide.photo ? 'Door hardware example' : 'Before you call'}</p>
             <h2>{slide.heading}</h2><p>{slide.note}</p>
           </div></div>
         </article>;
       })}
     </div>
-    {slides.length > 1 && <div class="shell banner-controls" data-banner-controls hidden>
-      <button data-banner-back type="button" aria-label="Previous slide">‹</button>
-      <span aria-hidden="true" data-banner-count>1 / {slides.length}</span>
-      <button data-banner-forward type="button" aria-label="Next slide">›</button>
-      <button data-banner-motion class="banner-motion" aria-label="Pause slideshow" type="button">Pause</button>
+    {slides.length > 1 && <>
+      <button data-banner-motion class="banner-motion" aria-label="Pause slideshow" aria-describedby="banner-keyboard-help" type="button" hidden>
+        <span aria-hidden="true">
+          <svg class="banner-pause-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" focusable="false"><rect x="4" y="3.5" width="2.8" height="9" rx=".6"/><rect x="9.2" y="3.5" width="2.8" height="9" rx=".6"/></svg>
+          <svg class="banner-play-icon" viewBox="0 0 16 16" width="15" height="15" fill="currentColor" focusable="false"><path d="M5 3.4c0-.5.5-.8.9-.6l6.5 4.6a.7.7 0 0 1 0 1.2l-6.5 4.6c-.4.2-.9-.1-.9-.6z"/></svg>
+        </span>
+      </button>
+      <span id="banner-keyboard-help" class="banner-sr">Use the left and right arrow keys to switch slides. Home or End jumps to the first or last slide.</span>
       <span class="banner-sr" data-banner-status aria-live="polite"></span>
-    </div>}
+    </>}
   </div>}
   <div class="shell banner-support-mobile">
     <p class="banner-call-guidance">Calling is the fastest way to check availability and arrange a technician visit.</p>
@@ -63,7 +65,7 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
   </div>
 </section>
 <style>
-  .call-first-banner{position:relative;isolation:isolate;background:#071f40;color:#fff;overflow:hidden;display:grid;grid-template-rows:minmax(0,auto) minmax(15rem,auto);min-height:clamp(30rem,39vw,38rem);min-width:0}
+  .call-first-banner{position:relative;isolation:isolate;background:#071f40;color:#fff;overflow:hidden;display:grid;grid-template-rows:minmax(0,auto) minmax(10.2rem,auto);min-height:clamp(30rem,39vw,38rem);min-width:0}
   .banner-intro{z-index:2;position:relative;margin-top:0;padding-top:clamp(1.3rem,3vw,3.3rem);pointer-events:none;grid-area:1 / 1;align-self:start}
   .banner-copy,.banner-action{max-width:min(46vw,570px);pointer-events:auto;text-shadow:0 1px 12px #041c36}
   .banner-copy :global(h1){color:#fff;font-size:clamp(2.15rem,4.4vw,4.45rem)!important;line-height:1.04;letter-spacing:-.035em;margin:0 0 .75rem;text-wrap:balance}
@@ -80,30 +82,39 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
   .banner-form-link{color:#d6e7f9;text-decoration:underline;text-underline-offset:3px;padding-block:.25rem;font-size:.84rem}
   .banner-stage{display:contents}
   .banner-panels{display:grid;grid-area:1 / 1 / 3 / 2}
-  .banner-slide{position:relative;display:flex;align-items:flex-end;padding-bottom:4.25rem;grid-area:1/1;min-width:0;background:radial-gradient(ellipse at 91% 74%,#153a60,#071f40 63%)}
+  .banner-slide{position:relative;display:flex;align-items:flex-end;padding-bottom:1.55rem;grid-area:1/1;min-width:0;background:#071f40}
   .banner-slide[hidden]{display:flex!important;visibility:hidden;pointer-events:none}
-  .banner-photo{position:absolute;inset:0 0 0 31%;background:#0d2849;overflow:hidden}
-  .banner-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:62% center}
-  .banner-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#071f40 0%,rgba(7,31,64,.97) 10%,rgba(7,31,64,.83) 23%,rgba(7,31,64,.35) 47%,transparent 69%);pointer-events:none}
+  .banner-photo{position:absolute;inset:0 0 0 50.5%;background:#071f40;overflow:hidden}
+  .banner-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
   .banner-image-label{
-    position:absolute;z-index:1;top:1rem;right:1rem;
+    position:absolute;z-index:1;top:clamp(.65rem,calc(50% - 11.5vw + .7rem),11rem);right:1rem;
     padding:.3rem .58rem;border:1px solid #b5c7db;border-radius:.3rem;
     background:#102640;color:#fff;font:700 .72rem/1.2 system-ui,sans-serif;
     white-space:nowrap;
   }
   .banner-caption-wrap{position:relative}
   .banner-caption{max-width:min(45vw,540px);color:#f4f8fd;border-left:2px solid #ffdc52;padding-left:.85rem}
-  .banner-eyebrow{font-size:.68rem;line-height:1.2;text-transform:uppercase;letter-spacing:.13em;color:#b4d2ee;font-weight:800;margin-bottom:.2rem}
   .banner-caption h2{font-size:clamp(1.05rem,1.9vw,1.58rem);margin:0 0 .22rem;line-height:1.13;color:white}
   .banner-caption p:last-child{margin:0;font-size:.9rem;line-height:1.4}
-  .banner-controls{position:absolute;z-index:3;bottom:.6rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.42rem;pointer-events:none}
-  .banner-controls[hidden]{display:none}
-  .banner-controls button{pointer-events:auto;min-width:44px;min-height:44px;border:1px solid #7e9bb6;border-radius:.45rem;background:#0e2a4a;color:white;font-size:1.25rem;cursor:pointer}
-  .banner-controls button:hover{background:#234974}
-  .banner-controls .banner-motion{font-size:.76rem;margin-left:.2rem;padding-inline:.6rem}
-  .banner-controls [data-banner-count]{padding-inline:.12rem;color:#e3eef9;min-width:2.7em;text-align:center;font-size:.8rem}
+  .banner-motion{
+    position:absolute;z-index:3;top:clamp(.42rem,calc(50% - 11.5vw + .35rem),11rem);right:.48rem;display:grid;place-items:center;
+    width:44px;height:44px;padding:0;background:transparent;color:#fff;border:0;border-radius:50%;
+    cursor:pointer;
+  }
+  .banner-motion[hidden]{display:none}
+  .call-first-banner:not(.has-photo) .banner-motion{top:.5rem}
+  .banner-motion span{
+    display:grid;place-items:center;width:28px;height:28px;border-radius:50%;
+    background:#102640;border:1px solid #b5c7db;pointer-events:none;
+  }
+  .banner-motion:hover span{background:#234974}
+  .banner-motion svg{grid-area:1/1}
+  .banner-motion[data-playing="true"] .banner-play-icon,
+  .banner-motion:not([data-playing="true"]) .banner-pause-icon{display:none}
+  .call-first-banner:has(.banner-motion:not([hidden])) .banner-image-label{right:3.55rem}
   .banner-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .banner-controls button:focus-visible,.banner-action a:focus-visible{outline:2px solid #f9dd6c;outline-offset:3px}
+  .banner-motion:focus-visible,.banner-action a:focus-visible{outline:2px solid #f9dd6c;outline-offset:1px}
+  .banner-panels:focus-visible{outline:2px solid #f9dd6c;outline-offset:-3px}
   @media(max-width: 740px){
     .call-first-banner{--banner-gutter:clamp(1rem,5.12vw,1.3rem);grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,auto);min-height:0}
     .banner-intro,.banner-copy,.banner-action{display:contents}
@@ -123,38 +134,31 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
     }
     .banner-stage{
       grid-area:4/1;display:grid;position:relative;min-width:0;background:#0a2547;
-      grid-template-columns:minmax(0,1fr) max-content;grid-template-rows:auto auto auto;
+      grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;
     }
-    .banner-stage:has(.banner-controls[hidden]){grid-template-columns:minmax(0,1fr) auto}
-    .banner-panels{grid-area:1/1/4/3;grid-template-columns:subgrid;grid-template-rows:subgrid}
+    .banner-panels{grid-area:1/1/4/2;grid-template-columns:subgrid;grid-template-rows:subgrid}
     .banner-slide,.banner-slide[hidden]{
-      grid-area:1/1/4/3;display:grid!important;grid-template-columns:subgrid;grid-template-rows:subgrid;
+      grid-area:1/1/4/2;display:grid!important;grid-template-columns:subgrid;grid-template-rows:subgrid;
       align-items:center;background:none;padding:0;min-width:0
     }
     .banner-photo{
-      grid-area:1/1/2/3;position:relative;inset:auto;aspect-ratio:1.72;
+      grid-area:1/1/2/2;position:relative;inset:auto;aspect-ratio:16/9;
       width:100%;max-height:23rem;align-self:stretch;
     }
-    .banner-photo::after{background:linear-gradient(0deg,rgba(7,31,64,.16),transparent 24%)}
     .banner-image-label{top:.55rem;right:var(--banner-gutter)}
+    .banner-motion{top:.24rem;right:calc(var(--banner-gutter) - .35rem)}
+    .call-first-banner:has(.banner-motion:not([hidden])) .banner-image-label{right:calc(var(--banner-gutter) + 2.5rem)}
+    .call-first-banner:not(.has-photo):has(.banner-motion:not([hidden])) .banner-caption h2{margin-right:3.55rem}
     .banner-caption-wrap,.banner-caption{display:contents}
-    .banner-eyebrow{display:none}
     .banner-caption h2{
-      grid-area:2/1;align-self:center;margin:.5rem .3rem .5rem var(--banner-gutter);
-      border-left:2px solid #ffdc52;padding-left:.48rem;
+      grid-area:2/1;align-self:center;margin:.5rem var(--banner-gutter) .43rem;
+      border-left:2px solid #ffdc52;padding-left:.48rem;max-width:none;text-wrap:wrap;
       font-size:clamp(.95rem,3.65vw,1.125rem)!important;line-height:1.19;
     }
     .banner-caption p:last-child{
-      grid-area:3/1/4/3;margin:0 var(--banner-gutter) .76rem;color:#d8e9fb;
+      grid-area:3/1/4/2;margin:0 var(--banner-gutter) .76rem;color:#d8e9fb;
       font-size:.84rem;line-height:1.4;
     }
-    .banner-controls{
-      position:relative;left:auto;bottom:auto;transform:none;grid-area:2/2;align-self:center;
-      width:auto;margin:.25rem var(--banner-gutter) .25rem 0;gap:.14rem;
-    }
-    .banner-controls button{border-color:#58748e;border-radius:.43rem;min-width:44px;min-height:44px}
-    .banner-controls .banner-motion{margin-left:.12rem;padding-inline:.12rem;font-size:.65rem}
-    .banner-controls [data-banner-count]{min-width:1.93em;padding:0;font-size:.7rem}
     .banner-copy :global(.lede){
       grid-area:5/1;margin:.65rem var(--banner-gutter) 0;color:#d5e5f4!important;
       font-size:.83rem;line-height:1.36;max-width:66ch;
@@ -166,11 +170,10 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
     .call-first-banner:not(.has-photo) .banner-caption h2{margin-top:.52rem}
     :global(html.daniel-banner-call-visible .floating-call:not(:focus)){visibility:hidden}
     @supports not (grid-template-rows: subgrid){
-      .banner-stage,.banner-stage:has(.banner-controls[hidden]){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+      .banner-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
       .banner-panels{grid-area:1/1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
       .banner-slide,.banner-slide[hidden]{grid-area:1/1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-content:start}
       .banner-photo,.banner-caption h2,.banner-caption p:last-child{grid-area:auto}
-      .banner-controls{grid-area:2/1;justify-self:start;margin-inline:var(--banner-gutter)}
     }
   }
 </style>
@@ -184,14 +187,13 @@ if (bannerCall && 'IntersectionObserver' in window) {
 }
 document.querySelectorAll<HTMLElement>('[data-daniel-carousel]').forEach(root => {
   const list = [...root.querySelectorAll<HTMLElement>('[data-daniel-slide]')];
-  const controls = root.querySelector<HTMLElement>('[data-banner-controls]');
-  if (!controls || list.length < 2) return;
+  const panels = root.querySelector<HTMLElement>('[data-banner-panels]');
+  const play = root.querySelector<HTMLButtonElement>('[data-banner-motion]');
+  if (!panels || !play || list.length < 2) return;
   let index=0, visible=true, hovering=false, playing=false;
   let timer: number | undefined;
   let playingAtPointerDown: boolean | undefined;
-  const counter=root.querySelector<HTMLElement>('[data-banner-count]');
   const status=root.querySelector<HTMLElement>('[data-banner-status]');
-  const play=root.querySelector<HTMLButtonElement>('[data-banner-motion]');
   const motionReduce=()=>reduce.matches || document.documentElement.classList.contains('a11y-reduce-motion');
   const show=(next:number, manual=false)=>{
     index=(next+list.length)%list.length;
@@ -204,17 +206,15 @@ document.querySelectorAll<HTMLElement>('[data-daniel-carousel]').forEach(root =>
       const content=node.querySelector<HTMLTemplateElement>('[data-banner-src]');
       if(content) content.replaceWith(content.content.cloneNode(true));
     });
-    if(counter) counter.textContent=`${index+1} / ${list.length}`;
     if (manual && status) status.textContent=`Slide ${index+1} of ${list.length}: ${list[index]?.querySelector('h2')?.textContent ?? ''}`;
   };
   const sync=()=>{
     clearTimeout(timer);
-    if (play) {play.textContent=playing?'Pause':'Play'; play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');}
+    play.dataset.playing=String(playing);
+    play.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
     if(playing&&visible&&!document.hidden&&!hovering&&!motionReduce()) timer=window.setTimeout(()=>{show(index+1);sync();},8500);
   };
   const step=(next:number)=>{playing=false;show(next,true);sync();};
-  root.querySelector('[data-banner-back]')?.addEventListener('click',()=>step(index-1));
-  root.querySelector('[data-banner-forward]')?.addEventListener('click',()=>step(index+1));
   play?.addEventListener('pointerdown',()=>{ playingAtPointerDown=playing; });
   play?.addEventListener('pointercancel',()=>{ playingAtPointerDown=undefined; });
   play?.addEventListener('click',event=>{
@@ -223,7 +223,8 @@ document.querySelectorAll<HTMLElement>('[data-daniel-carousel]').forEach(root =>
     playing=!motionReduce()&&!wasPlaying;
     sync();
   });
-  controls.addEventListener('keydown',ev=>{
+  root.addEventListener('keydown',ev=>{
+    if(ev.target!==play&&ev.target!==panels)return;
     if(!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;
     ev.preventDefault();
     step(ev.key==='Home'?0:ev.key==='End'?list.length-1:ev.key==='ArrowLeft'?index-1:index+1);
@@ -234,13 +235,20 @@ document.querySelectorAll<HTMLElement>('[data-daniel-carousel]').forEach(root =>
   document.addEventListener('visibilitychange',sync);
   const onPreference=()=>{
     if(motionReduce()) playing=false;
-    if(play) play.hidden=motionReduce();
+    play.hidden=motionReduce();
+    if(motionReduce()){
+      panels.tabIndex=0;
+      panels.setAttribute('aria-describedby','banner-keyboard-help');
+    }else{
+      panels.removeAttribute('tabindex');
+      panels.removeAttribute('aria-describedby');
+    }
     sync();
   };
   reduce.addEventListener('change',onPreference);
   new MutationObserver(onPreference).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
-  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=Boolean(entry?.isIntersecting);sync();},{threshold:.25}).observe(root.querySelector('.banner-panels') ?? root);
+  if('IntersectionObserver' in window) new IntersectionObserver(([entry])=>{visible=Boolean(entry?.isIntersecting);sync();},{threshold:.25}).observe(panels);
   playing=!motionReduce();
-  controls.hidden=false;show(0);onPreference();
+  show(0);onPreference();
 });
 </script>

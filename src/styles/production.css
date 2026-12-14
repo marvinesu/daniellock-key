@@ -50,11 +50,10 @@ main h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.18}
 .professional-showcase-media{display:grid;grid-template-columns:1.25fr .75fr;gap:1rem;align-items:end}
 .professional-showcase-media figure{position:relative;margin:0;overflow:hidden;background:var(--ink);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.16)}
 .professional-showcase-media .professional-showcase-primary{margin-bottom:2.5rem}
-.professional-showcase-media img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .65s var(--ease,ease)}
+.professional-showcase-media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
 .professional-showcase-media .professional-showcase-primary img{aspect-ratio:4/3}
-.professional-showcase-media figcaption{position:absolute;left:1rem;right:1rem;bottom:1rem;padding:.75rem 1rem;color:white;background:color-mix(in srgb,var(--ink) 88%,transparent);font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
-@media(hover:hover) and (pointer:fine){.professional-showcase-media figure:hover img{transform:scale(1.025)}}
-@media(max-width:800px){.professional-showcase-grid{grid-template-columns:1fr}.professional-showcase-media{grid-template-columns:1fr 1fr}.professional-showcase-media .professional-showcase-primary{margin-bottom:1.5rem}.professional-showcase-media img,.professional-showcase-media .professional-showcase-primary img{aspect-ratio:4/5}}
+.professional-showcase-media figcaption{padding:.64rem .8rem;color:white;background:var(--ink);font-size:.83rem;font-weight:750}
+@media(max-width:800px){.professional-showcase-grid{grid-template-columns:1fr}.professional-showcase-media{grid-template-columns:1fr 1fr}.professional-showcase-media .professional-showcase-primary{margin-bottom:1.5rem}}
 @media(max-width:520px){.professional-showcase-media{grid-template-columns:1fr}.professional-showcase-media .professional-showcase-primary{margin-bottom:0}.professional-showcase-media img,.professional-showcase-media .professional-showcase-primary img{aspect-ratio:4/3}}
 
 /* Visual refinement pass: warmer editorial depth without decorative overlap. */
@@ -68,7 +67,7 @@ main h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.18}
 .professional-showcase-media{position:relative;padding:1rem 0}
 .professional-showcase-media:before{content:"";position:absolute;inset:7% 5% 3% 8%;border-radius:18px;background:#00296b;transform:rotate(-2deg)}
 .professional-showcase-media figure{border:5px solid #fff;border-radius:12px;box-shadow:0 28px 70px rgba(0,41,107,.2)}
-.professional-showcase-media figcaption{left:.75rem;right:.75rem;bottom:.75rem;border-left:3px solid #ffd500;border-radius:6px;backdrop-filter:blur(10px)}
+.professional-showcase-media figcaption{border-left:3px solid #ffd500}
 .request{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0,#fff9e6 100%)!important}
 .request:before{content:"D";position:absolute;left:-.08em;bottom:-.32em;color:rgba(0,41,107,.035);font:900 min(34vw,30rem)/1 Georgia,serif}
 .request-grid{position:relative;z-index:1;align-items:start}
@@ -85,8 +84,7 @@ main h3{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.18}
 /* Preserve responsive service imagery and hero presentation already used in production. */
 .service-list-with-media article{grid-template-columns:minmax(180px,230px) 48px minmax(0,1fr) auto;gap:1.35rem}
 .service-card-media{background:#eaf1f8;border-radius:10px;display:block;overflow:hidden}
-.service-card-media img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto;transition:transform .35s;display:block}
-.service-list-with-media article:hover .service-card-media img{transform:scale(1.025)}
+.service-card-media img{aspect-ratio:4/3;object-fit:contain;width:100%;height:auto;display:block}
 main :is(.hero,.page-hero,.local-hero,.location-hero) h1{max-width:18ch!important;font-size:clamp(2.35rem,3.65vw,3.7rem)!important;line-height:1.05!important}
 main h2{font-size:clamp(1.75rem,2.55vw,2.7rem)!important;line-height:1.1!important}
 @media (width<=800px){.service-list-with-media article{grid-template-columns:44px minmax(0,1fr);gap:1rem}}
