@@ -39,7 +39,7 @@ if(!Object.keys(report.pages).length) {
   page.navigation[0].label='Our services';
   page.sections.splice(0,2,page.sections[1],page.sections[0]);
   page.sections.unshift({type:'video',id:'example-video',heading:'Example project video',body:'An example of the workmanship visitors can see before booking.',src:'/videos/social/sticky-lock-hollywood-lock-repair.mp4'});
-  const article={...page,path:'/blog/example-post/',kind:'article',hero:null,sources:['https://example.com/'],sections:[
+  const article={...page,path:'/blog/example-post/',kind:'article',hero:page.hero,sources:['https://example.com/'],sections:[
     {type:'text',id:'example-text',heading:'Example details',body:'A fictional article for review only.'}
   ]};
   const save = p => writeFileSync(resolve(content,sha(p.path)+'.json'),JSON.stringify({
@@ -54,6 +54,7 @@ if(!Object.keys(report.pages).length) {
   assert.deepEqual(readPage(edited,'/'),page);
   assert.ok(load(resolve(output,'sitemap-0.xml')).includes('/blog/example-post/'));
   assert.ok(load(resolve(output,'blog/example-post/index.html')).includes('A fictional article'));
+  assert.deepEqual(readPage(load(resolve(output,'blog/example-post/index.html')),article.path),article);
   assert.equal(load('dist/index.html'),html);
   const restored=resolve(dir,'recovered');cpSync('dist',restored,{recursive:true});
   applyChanges({content:resolve(dir,'empty'),output:restored});
