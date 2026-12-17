@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "businessId": "daniels",
+  "websiteId": "daniels-main",
+  "canonicalDomain": "danielslockkey.com",
+  "adapter": "astro-structured",
+  "repository": {
+    "fullName": "marvinesu/daniellock-key",
+    "productionBranch": "main",
+    "buildCommand": "npm run build",
+    "testCommand": "npm test"
+  },
+  "content": {
+    "sources": [
+      "studio/pages/*.json",
+      "public/studio-media/*"
+    ],
+    "features": [
+      "pages",
+      "services",
+      "locations",
+      "projects",
+      "media",
+      "blog",
+      "leads",
+      "seo"
+    ]
+  },
+  "cloudflare": {
+    "type": "workers",
+    "project": "daniels-lock-key-preview"
+  }
+}
