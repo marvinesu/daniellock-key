@@ -1,4 +1,5 @@
 ---
+import FeaturedGoogleReviews from '../components/FeaturedGoogleReviews.astro';
 import CallFirstBanner from '../components/CallFirstBanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';import {residentialDetails} from '../data/serviceArchitecture';const icons=['door-open','apartment','key','house-lock','tools','lock','tools','shield-check','key'];
 ---
@@ -6,4 +7,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';import {residentialDetails}
 <p class="kicker">Houses, apartments and condos</p>
 <h1>Residential locksmith in Hollywood</h1>
 <p class="lede">Call Daniel if you are locked out. For a planned visit, choose rekeying, a lock repair or a replacement below.</p>
-</CallFirstBanner><section class="section shell"><div class="heading"><h2>Home lock and key services</h2><p>If your lock works but you want the old keys to stop working, start with rekeying. If the lock sticks or the door will not close securely, start with repair.</p></div><div class="service-list">{residentialDetails.map((s,i)=><article data-reveal><i class={`fi fi-rr-${icons[i]} service-symbol`} aria-hidden="true"></i><div><p>{s.eyebrow}</p><h3>{s.title}</h3><p>{s.intro}</p></div><a href={`/${s.slug}/`}>Details →</a></article>)}</div></section></BaseLayout>
+</CallFirstBanner><section class="section shell"><div class="heading"><h2>Home lock and key services</h2><p>If your lock works but you want the old keys to stop working, start with rekeying. If the lock sticks or the door will not close securely, start with repair.</p></div><div class="service-list">{residentialDetails.map((s,i)=><article data-reveal><i class={`fi fi-rr-${icons[i]} service-symbol`} aria-hidden="true"></i><div><p>{s.eyebrow}</p><h3>{s.title}</h3><p>{s.intro}</p></div><a href={`/${s.slug}/`}>Details →</a></article>)}</div></section>
+<FeaturedGoogleReviews />
+</BaseLayout>
