@@ -1,16 +1,11 @@
-import { media, type ServiceMedia } from './serviceMedia';
+import { media, vehicleEditorial, type ServiceMedia } from './serviceMedia';
 
 export type BannerSlide = { heading: string; note: string; photo?: ServiceMedia; illustrative?: boolean };
 type Scene = 'home' | 'house' | 'apartment' | 'office' | 'rekey' | 'repair' | 'install' | 'car' | 'broken' | 'area' | 'resources' | 'proof' | 'all';
 
 const slide = (heading: string, note: string, photo?: ServiceMedia): BannerSlide => ({ heading, note, photo });
-const carIllustration: ServiceMedia = {
-  key: 'passenger-car-lockout-illustration',
-  title: 'Passenger car door illustration',
-  alt: 'Illustration of the driver-side door of a parked passenger car',
-  caption: 'Call with your location and say where the keys are inside the car.',
-};
-const carSlide = (heading: string, note: string): BannerSlide => ({heading,note,photo:carIllustration,illustrative:true});
+const carSlide = (heading: string, note: string, close = false): BannerSlide =>
+  ({heading,note,photo:vehicleEditorial[close?1:0],illustrative:true});
 const house = [
   slide('Locked out of your home?', 'Call with your address and say which entrance won’t open.', media.entry),
   slide('Get the visit details', 'Daniel checks availability by phone. Mention a sticking key or a door that closed behind you.', media.rekey),
@@ -60,7 +55,7 @@ const sets: Record<Scene, BannerSlide[]> = {
   ],
   car: [
     carSlide('Keys locked inside your car?', 'Call with your location and the car’s year, make and model.'),
-    carSlide('Keep clear of traffic', 'Wait somewhere safe and visible. If someone is in danger, call emergency services first.'),
+    carSlide('Keep clear of traffic', 'Wait somewhere safe and visible. If someone is in danger, call emergency services first.',true),
     carSlide('Confirm the work by phone', 'Passenger-vehicle lockout help only; no car-key cutting, programming or ignition work.'),
   ],
   broken: [

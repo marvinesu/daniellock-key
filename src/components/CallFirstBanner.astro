@@ -8,8 +8,8 @@ const { areaPhoto, requestHref = '/contact/#request' } = Astro.props;
 const slides = getBannerSlides(Astro.url.pathname, areaPhoto);
 const summary = getBannerSummary(Astro.url.pathname);
 const hasPhoto = slides.some(slide => Boolean(slide.photo));
-const version = (key:string, width:number, illustrative:boolean) =>
-  `/images/${illustrative?'illustrations':'named-banner'}/${key}-${width}.webp`;
+const version = (photo:ServiceMedia, width:number, illustrative:boolean) =>
+  `/images/${photo.editorialHeight?'daniel-editorial':illustrative?'illustrations':'named-banner'}/${photo.key}-${width}.webp`;
 const photoSizes = '(max-width: 740px) 100vw, 70vw';
 ---
 <section class:list={['call-first-banner', {'has-photo': hasPhoto}]} aria-label="Locksmith service" >
@@ -27,15 +27,16 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
   {slides.length > 0 && <div class="banner-stage" data-daniel-carousel role="group" aria-roledescription="carousel" aria-label="Service highlights">
     <div class="banner-panels" data-banner-panels role="group" aria-label="Service highlight slides">
       {slides.map((slide, i) => {
-        const illustrative = Boolean(slide.illustrative);
-        const widths = illustrative ? [480,960,1280] : [640,1120];
+        const editorial = slide.photo?.editorialHeight;
+        const illustrative = Boolean(slide.illustrative || editorial);
+        const widths = editorial ? [480,1120] : illustrative ? [480,960,1280] : [640,1120];
         const attributes = slide.photo ? {
-          src: version(slide.photo.key,widths[0],illustrative),
-          srcset: widths.map(width=>`${version(slide.photo!.key,width,illustrative)} ${width}w`).join(', '),
+          src: version(slide.photo,widths[0],illustrative),
+          srcset: widths.map(width=>`${version(slide.photo!,width,illustrative)} ${width}w`).join(', '),
           sizes: photoSizes,
-          width: illustrative ? 1280 : 1120,
-          height: illustrative ? 720 : 525,
-          alt: slide.photo.alt,
+          width: editorial ? 1120 : illustrative ? 1280 : 1120,
+          height: editorial ?? (illustrative ? 720 : 525),
+          alt: editorial && !slide.photo.alt.startsWith('Illustration') ? 'Illustration: '+slide.photo.alt : slide.photo.alt,
         } : null;
         return <article data-daniel-slide hidden={i !== 0} class:list={['banner-slide', {'photo-slide': Boolean(slide.photo)}]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
           {attributes && <div class="banner-photo" data-banner-photo>
