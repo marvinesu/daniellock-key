@@ -3,16 +3,16 @@ import {site} from '../data/site';
 import {getBannerSlides, getBannerSummary} from '../data/bannerSlides';
 import type {ServiceMedia} from '../data/serviceMedia';
 
-interface Props { areaPhoto?: ServiceMedia; requestHref?: string | null; }
-const { areaPhoto, requestHref = '/contact/#request' } = Astro.props;
-const slides = getBannerSlides(Astro.url.pathname, areaPhoto);
+interface Props { areaPhoto?: ServiceMedia; requestHref?: string | null; textOnly?: boolean; }
+const { areaPhoto, requestHref = '/contact/#request', textOnly = false } = Astro.props;
+const slides = textOnly ? [] : getBannerSlides(Astro.url.pathname, areaPhoto);
 const summary = getBannerSummary(Astro.url.pathname);
 const hasPhoto = slides.some(slide => Boolean(slide.photo));
 const version = (photo:ServiceMedia, width:number, illustrative:boolean) =>
   `/images/${photo.editorialHeight?'daniel-editorial':illustrative?'illustrations':'named-banner'}/${photo.key}-${width}.webp`;
 const photoSizes = '(max-width: 740px) 100vw, 70vw';
 ---
-<section class:list={['call-first-banner', {'has-photo': hasPhoto}]} aria-label="Locksmith service" >
+<section class:list={['call-first-banner', {'has-photo': hasPhoto, 'text-only': textOnly}]} aria-label="Locksmith service" >
   <div class="shell banner-intro">
     <div class="banner-copy"><slot /></div>
     <p class="banner-summary">{summary}</p>
@@ -67,6 +67,13 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
 </section>
 <style>
   .call-first-banner{position:relative;isolation:isolate;background:#071f40;color:#fff;overflow:hidden;display:grid;grid-template-rows:minmax(0,auto) minmax(10.2rem,auto);min-height:clamp(30rem,39vw,38rem);min-width:0}
+  .text-only{min-height:0;grid-template-rows:auto;padding-bottom:clamp(1.3rem,3vw,3.3rem)}
+  @media(min-width:741px){
+    .text-only .banner-intro{text-align:center}
+    .text-only .banner-copy,.text-only .banner-action{max-width:54rem;margin-inline:auto}
+    .text-only .banner-action{align-items:center}
+    .text-only .banner-copy :global(.lede),.text-only .banner-call-guidance{margin-inline:auto}
+  }
   .banner-intro{z-index:2;position:relative;margin-top:0;padding-top:clamp(1.3rem,3vw,3.3rem);pointer-events:none;grid-area:1 / 1;align-self:start}
   .banner-copy,.banner-action{max-width:min(46vw,570px);pointer-events:auto;text-shadow:0 1px 12px #041c36}
   .banner-copy :global(h1){color:#fff;font-size:clamp(2.15rem,4.4vw,4.45rem)!important;line-height:1.04;letter-spacing:-.035em;margin:0 0 .75rem;text-wrap:balance}
@@ -118,6 +125,7 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
   .banner-panels:focus-visible{outline:2px solid #f9dd6c;outline-offset:-3px}
   @media(max-width: 740px){
     .call-first-banner{--banner-gutter:clamp(1rem,5.12vw,1.3rem);grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(6,auto);min-height:0}
+    .text-only{grid-template-rows:repeat(6,auto);padding-bottom:0}
     .banner-intro,.banner-copy,.banner-action{display:contents}
     .banner-copy :global(.breadcrumbs),.banner-copy :global(.kicker),.banner-support-desktop{display:none}
     .banner-copy :global(h1){
