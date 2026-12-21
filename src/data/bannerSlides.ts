@@ -59,9 +59,9 @@ const sets: Record<Scene, BannerSlide[]> = {
     carSlide('Confirm the work by phone', 'Passenger-vehicle lockout help only; no car-key cutting, programming or ignition work.'),
   ],
   broken: [
-    slide('Part of a key is still inside?', 'Call and say which lock is affected and whether you can use another door.'),
-    slide('Avoid forcing the lock', 'Tell Daniel what you tried and whether the lock was already sticking.'),
-    slide('Check availability before a visit', 'Daniel can discuss whether the lock needs to be checked or repaired.'),
+    slide('Part of a key is still inside?', 'Call and say which lock is affected and whether you can use another door.', media.worn),
+    slide('Avoid forcing the lock', 'Tell Daniel what you tried and whether the lock was already sticking.', media.latch),
+    slide('Check availability before a visit', 'Daniel can discuss whether the lock needs to be checked or repaired.', media.entry),
   ],
   area: [all[0], all[1], all[3]],
   resources: [

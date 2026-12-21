@@ -28,7 +28,16 @@ const graph={"@context":"https://schema.org","@graph":[{"@type":"Locksmith","@id
     </script>
 <style is:global>
 [data-scroll-header] .notice-phone { display:inline-flex; }
-[data-scroll-header][data-nav-hidden] > .nav { display:none; }
+/* The sticky header and nav row retain their layout boxes in both states. */
+[data-scroll-header][data-nav-hidden] {
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  pointer-events:none;
+}
+[data-scroll-header][data-nav-hidden] > .notice { pointer-events:auto; }
+[data-scroll-header][data-nav-hidden] > .nav { opacity:0; pointer-events:none; }
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"><i data-progress></i></div>
@@ -61,21 +70,37 @@ const menu=document.querySelector<HTMLButtonElement>('.menu'),nav=document.query
 const header=document.querySelector<HTMLElement>('[data-scroll-header]');
 if(header){
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  let anchor=window.scrollY, ticking=false;
+  const topZone=88, hideAfter=24, revealAfter=32;
+  const scrollPosition=()=>Math.min(Math.max(0,document.documentElement.scrollHeight-innerHeight),Math.max(0,window.scrollY));
+  let turn=scrollPosition(), ticking=false;
+  const reveal=(y:number)=>{
+    header.removeAttribute('data-nav-hidden');
+    turn=y;
+  };
+  const keepVisible=()=>motion.matches || menu?.getAttribute('aria-expanded')==='true' || !!header.querySelector('.nav :focus-visible');
   addEventListener('scroll',()=>{
     if(ticking)return;
     ticking=true;
     requestAnimationFrame(()=>{
       ticking=false;
-      const y=Math.max(0,window.scrollY);
-      if(y<88 || (motion.matches || menu?.getAttribute('aria-expanded')==='true' || !!header?.querySelector('.nav :focus-visible'))){
-        header.removeAttribute('data-nav-hidden');anchor=y;return;
+      const y=scrollPosition();
+      if(y<topZone || keepVisible()){reveal(y);return;}
+      if(header.hasAttribute('data-nav-hidden')){
+        // Compare against the furthest down-scroll point, not the previous frame.
+        turn=Math.max(turn,y);
+        if(turn-y>=revealAfter)reveal(y);
+      }else{
+        turn=Math.min(turn,y);
+        if(y-turn>=hideAfter){
+          header.setAttribute('data-nav-hidden','');
+          turn=y;
+        }
       }
-      if(Math.abs(y-anchor)<14)return;
-      header.toggleAttribute('data-nav-hidden',y>anchor);
-      anchor=y;
     });
   },{passive:true});
+  addEventListener('resize',()=>{turn=scrollPosition()},{passive:true});
+  header.querySelector('.nav')?.addEventListener('focusin',()=>reveal(scrollPosition()));
+  motion.addEventListener('change',()=>{if(motion.matches)reveal(scrollPosition())});
   menu?.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')menu.click()});
   nav?.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){menu.click();menu.focus()}});
 }

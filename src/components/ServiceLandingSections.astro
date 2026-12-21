@@ -60,7 +60,7 @@ const topics = [
 </section>
 <section class="section shell" aria-labelledby="service-gallery-title">
   <div class="heading"><h2 id="service-gallery-title">{car ? 'Passenger-vehicle lockout gallery' : 'Door and lock hardware gallery'}</h2><p>{car ? 'These illustrations show the type of vehicle and door Daniel can discuss when keys are locked inside.' : 'Hardware examples to help you describe your door or lock when you call.'}</p></div>
-  <div class="service-photos">{(car ? vehicleEditorial : photos).map(image=><figure><NamedPhoto {image} sizes="(max-width: 640px) calc(100vw - 40px), 390px"/><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>
+  <div class:list={['service-photos', { 'vehicle-photos': car }]}>{(car ? vehicleEditorial : photos).map(image=><figure><NamedPhoto {image} sizes="(max-width: 640px) calc(100vw - 40px), 390px"/><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>
 </section>
 <section class="section shell coverage" aria-labelledby="service-coverage-title"><div><p class="kicker">Local coverage</p><h2 id="service-coverage-title">Mobile service by address</h2><p>Daniel comes to you in selected Los Angeles and Riverside communities. Call with the exact service address to confirm coverage and availability.</p></div><a class="outline" href="/service-areas/">View service areas →</a></section>
 <section class="section shell" aria-labelledby="service-faq-title"><h2 id="service-faq-title">Questions before you call</h2>{topics.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
@@ -72,7 +72,13 @@ const topics = [
 .landing-sections .section{padding-block:clamp(2rem,5vw,4rem)}
 .service-process{background:#071f40;color:#fff;text-align:center}.service-process h2{color:#fff}.service-process .kicker{color:#abcdf3}
 .steps,.service-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0}.steps{list-style:none;text-align:left;margin:1.7rem 0}.steps li,.service-photos figure{margin:0;padding:1.2rem;background:#f4f8ff;color:#071f40;border:1px solid #cbd5e1;border-radius:.8rem}.steps li{border-top:4px solid #f7ce24}.steps li span{font-size:.8rem;font-weight:800;color:#174e8b}.steps p{margin-bottom:0}
-.service-photos figure{padding:0;overflow:hidden}.service-photos img img{display:block;width:100%;height:auto}.service-photos figcaption figcaption{padding:.7rem 1rem}.service-photos figcaption span{display:block;margin-top:.3rem}
+.service-photos{align-items:start}
+.vehicle-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.service-photos figure{min-width:0;padding:0;overflow:hidden}
+.service-photos :global(picture),.service-photos :global(img){display:block;width:100%}
+.service-photos :global(img){height:auto}
+.service-photos figcaption{padding:.7rem 1rem}
+.service-photos figcaption span{display:block;margin-top:.3rem}
 .coverage{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-block:1px solid #cbd5e1}.coverage .outline{flex:none}
 @media(max-width:700px){.steps,.service-photos{grid-template-columns:1fr}.coverage{align-items:flex-start;flex-direction:column}}
 </style>
