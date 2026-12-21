@@ -2,9 +2,14 @@
 import type { ServiceMedia } from '../data/serviceMedia';
 interface Props { image: ServiceMedia; sizes: string; class?: string; loading?: 'eager' | 'lazy'; }
 const { image, sizes, class: className, loading = 'lazy' } = Astro.props;
-const root = `/images/named-gallery/${image.key}`;
+const root = `/images/${image.editorialHeight ? "daniel-editorial" : "named-gallery"}/${image.key}`;
+const full = image.editorialHeight ? 1120 : 960;
 ---
-<picture class={className}>
-  <img src={`${root}-480.webp`} srcset={`${root}-480.webp 480w, ${root}-960.webp 960w`}
-    {sizes} alt={image.alt} width="960" height="720" {loading} decoding="async" />
+<picture class={className} data-illustration={image.editorialHeight ? "Illustration" : undefined}>
+  <img src={`${root}-480.webp`} srcset={`${root}-480.webp 480w, ${root}-${full}.webp ${full}w`}
+    {sizes} alt={image.editorialHeight && !image.alt.startsWith('Illustration') ? 'Illustration: '+image.alt : image.alt} width={full} height={image.editorialHeight ?? 720} {loading} decoding="async" />
 </picture>
+<style>
+picture[data-illustration]{position:relative;display:block}
+picture[data-illustration]::after{content:attr(data-illustration);position:absolute;right:.55rem;top:.55rem;border:1px solid #b5c7db;border-radius:.3rem;background:#102640;color:#fff;padding:.25rem .5rem;font:700 .72rem/1.25 system-ui,sans-serif;pointer-events:none}
+</style>
