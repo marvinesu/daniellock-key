@@ -1,12 +1,12 @@
 ---
-import FeaturedGoogleReviews from '../components/FeaturedGoogleReviews.astro';
+import ServiceLandingSections from '../components/ServiceLandingSections.astro';
 import CallFirstBanner from '../components/CallFirstBanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';import {residentialDetails} from '../data/serviceArchitecture';const icons=['door-open','apartment','key','house-lock','tools','lock','tools','shield-check','key'];
 ---
-<BaseLayout title="Residential Locksmith Hollywood | Daniel's Lock & Key" description="Explore Hollywood house and apartment lockout, rekeying, repair, replacement, deadbolt, and broken-key services." canonical="/residential/"><CallFirstBanner>
+<BaseLayout title="Residential Locksmith Hollywood | Daniel's Lock & Key" description="Explore Hollywood house and apartment lockout, rekeying, repair, replacement, deadbolt, and broken-key services." canonical="/residential/"><CallFirstBanner requestHref={null}>
 <p class="kicker">Houses, apartments and condos</p>
 <h1>Residential locksmith in Hollywood</h1>
 <p class="lede">Call Daniel if you are locked out. For a planned visit, choose rekeying, a lock repair or a replacement below.</p>
 </CallFirstBanner><section class="section shell"><div class="heading"><h2>Home lock and key services</h2><p>If your lock works but you want the old keys to stop working, start with rekeying. If the lock sticks or the door will not close securely, start with repair.</p></div><div class="service-list">{residentialDetails.map((s,i)=><article data-reveal><i class={`fi fi-rr-${icons[i]} service-symbol`} aria-hidden="true"></i><div><p>{s.eyebrow}</p><h3>{s.title}</h3><p>{s.intro}</p></div><a href={`/${s.slug}/`}>Details →</a></article>)}</div></section>
-<FeaturedGoogleReviews />
+<ServiceLandingSections slug="residential" title="Residential Locksmith Services" situations={["Your home or apartment door locked behind you", "You want old keys to stop working after a move", "A key sticks or the door no longer locks correctly"]} boundary="Have the address and the person who can approve the work ready." pillar="residential"/>
 </BaseLayout>

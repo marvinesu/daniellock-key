@@ -26,9 +26,13 @@ const graph={"@context":"https://schema.org","@graph":[{"@type":"Locksmith","@id
         } catch {}
       })();
     </script>
+<style is:global>
+[data-scroll-header] .notice-phone { display:inline-flex; }
+[data-scroll-header][data-nav-hidden] > .nav { display:none; }
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"><i data-progress></i></div>
-<header><div class="notice"><div class="shell notice-utility">
+<header data-scroll-header><div class="notice"><div class="shell notice-utility">
   <div class="notice-market"><strong>{headerArea ?? "Need a locksmith in Hollywood?"}</strong><span>{headerArea ? "Mobile locksmith" : "Owner-operated service"}</span></div>
   {licenseNumber&&<a class="notice-license" href="/business-information/#ca-locksmith-license" aria-label={site.license}>CA License #{licenseNumber}</a>}
   <a class="notice-phone" href={`tel:${site.phoneHref}`}>Call Daniel {site.phone}</a>
@@ -54,5 +58,26 @@ const graph={"@context":"https://schema.org","@graph":[{"@type":"Locksmith","@id
 <a class="floating-call" href={`tel:${site.phoneHref}`} aria-label={`Call Daniel at ${site.phone}`}><span aria-hidden="true">☎</span><strong>{site.phone}</strong></a>
 <script>
 const menu=document.querySelector<HTMLButtonElement>('.menu'),nav=document.querySelector<HTMLElement>('#nav');menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('open',!open)});
+const header=document.querySelector<HTMLElement>('[data-scroll-header]');
+if(header){
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let anchor=window.scrollY, ticking=false;
+  addEventListener('scroll',()=>{
+    if(ticking)return;
+    ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const y=Math.max(0,window.scrollY);
+      if(y<88 || (motion.matches || menu?.getAttribute('aria-expanded')==='true' || !!header?.querySelector('.nav :focus-visible'))){
+        header.removeAttribute('data-nav-hidden');anchor=y;return;
+      }
+      if(Math.abs(y-anchor)<14)return;
+      header.toggleAttribute('data-nav-hidden',y>anchor);
+      anchor=y;
+    });
+  },{passive:true});
+  menu?.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.getAttribute('aria-expanded')==='true')menu.click()});
+  nav?.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){menu.click();menu.focus()}});
+}
 const progress=document.querySelector<HTMLElement>('[data-progress]');addEventListener('scroll',()=>{if(progress){const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max?scrollY/max:0})`}}, {passive:true});const reveals=document.querySelectorAll<HTMLElement>('[data-reveal]');if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('reveal-ready');const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}}),{threshold:.12});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('visible'));
 </script><AccessibilityMenu/></body></html>
