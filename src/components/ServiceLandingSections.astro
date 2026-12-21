@@ -65,7 +65,7 @@ const topics = [
 <section class="service-process" aria-labelledby="service-process-title" data-service-process={slug}>
   <div class="shell section"><p class="kicker">How We Work</p><h2 id="service-process-title">From your call to the estimate</h2>
   <ol class="steps">{steps.map((step,i)=><li><span>STEP 0{i+1}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
-  <a class="pill" href={call}>Call Now · {site.phone}</a></div>
+  <a class="pill process-call" href={call}>Call Now <span>{site.phone}</span></a></div>
 </section>
 {!car && <section class="section shell" aria-labelledby="service-gallery-title">
   <div class="heading"><h2 id="service-gallery-title">Door and lock hardware gallery</h2></div>
@@ -80,7 +80,12 @@ const topics = [
 <style>
 .landing-sections .section{padding-block:clamp(2rem,5vw,4rem)}
 .service-process{background:#071f40;color:#fff;text-align:center}.service-process h2{color:#fff}.service-process .kicker{color:#abcdf3}
-.steps,.service-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0}.steps{list-style:none;text-align:left;margin:1.7rem 0}.steps li,.service-photos figure{margin:0;padding:1.2rem;background:#f4f8ff;color:#071f40;border:1px solid #cbd5e1;border-radius:.8rem}.steps li{border-top:4px solid #f7ce24}.steps li span{font-size:.8rem;font-weight:800;color:#174e8b}.steps p{margin-bottom:0}
+.landing-sections .service-process .section{padding-block:clamp(1.5rem,3.2vw,2.75rem)}
+.service-process .process-call{display:inline-flex;width:auto;max-width:100%;min-height:46px;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem .55rem;padding:.55rem 1.15rem;line-height:1.25;text-align:center;white-space:normal}
+.service-process .process-call span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.landing-sections .service-process+.section{padding-top:clamp(1.55rem,3.7vw,2.75rem)}
+.landing-sections .service-process+.section .heading h2{margin-bottom:1rem}
+.steps,.service-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0}.steps{list-style:none;text-align:left;margin:1.2rem 0}.steps li,.service-photos figure{margin:0;padding:1.2rem;background:#f4f8ff;color:#071f40;border:1px solid #cbd5e1;border-radius:.8rem}.steps li{border-top:4px solid #f7ce24}.steps li span{font-size:.8rem;font-weight:800;color:#174e8b}.steps p{margin-bottom:0}
 .service-photos{align-items:start}
 .two-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .service-photos figure{min-width:0;padding:0;overflow:hidden}
@@ -89,5 +94,5 @@ const topics = [
 .service-photos figcaption{padding:.7rem 1rem}
 .service-photos figcaption span{display:block;margin-top:.3rem}
 .coverage{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-block:1px solid #cbd5e1}.coverage .outline{flex:none}
-@media(max-width:700px){.steps,.service-photos{grid-template-columns:1fr}.coverage{align-items:flex-start;flex-direction:column}}
+@media(max-width:800px){.steps,.service-photos{grid-template-columns:1fr}.steps{gap:.65rem}.steps li{padding:.8rem 1rem}.steps h3{margin-bottom:.45rem}.coverage{align-items:flex-start;flex-direction:column}}
 </style>
