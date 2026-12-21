@@ -1,4 +1,5 @@
 ---
+import FeaturedGoogleReviews from '../components/FeaturedGoogleReviews.astro';
 import CallFirstBanner from '../components/CallFirstBanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';import LeadForm from '../components/LeadForm.astro';import HomeCoverageMap from '../components/HomeCoverageMap.astro';import ProfessionalShowcase from '../components/ProfessionalShowcase.astro';import {site,services,faqs,canonicalServicePath} from '../data/site';import {photoForService} from '../data/serviceMedia';import NamedPhoto from '../components/NamedPhoto.astro';const homeFaqs=faqs.slice(0,4);const schema=[{"@type":"FAQPage",mainEntity:homeFaqs.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))}];
 ---
@@ -17,4 +18,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';import LeadForm from '../co
 <section class="call-band-premium" aria-labelledby="daniel-call"><div class="shell"><div><p class="kicker">Speak directly with Daniel</p><h2 id="daniel-call">Locked out or dealing with a door that won't lock?</h2><p>Tell Daniel where you are and what happened. He can check availability and tell you what to have ready.</p></div><a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel · {site.phone}</a></div></section>
 <section class="section shell faq"><div><p class="kicker">Before you call</p><h2>Common questions before you call</h2></div><div>{homeFaqs.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 <section class="request" id="request"><div class="shell request-grid"><div><p class="kicker">Scheduled work</p><h2>Request a rekey or lock repair</h2><p>Use this form for planned rekeys, lock repairs and work between tenants. Locked out right now? Call Daniel instead.</p></div><LeadForm/></div></section>
+
+<FeaturedGoogleReviews />
 </BaseLayout>

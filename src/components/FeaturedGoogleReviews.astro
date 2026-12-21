@@ -1,0 +1,30 @@
+---
+const widgetUrl = 'https://reputationhub.site/reputation/widgets/review_widget/TLleqNaAKRCR5Vxkkkqu?widgetId=6b2958c15eb018302e6fba5b';
+const googleProfile = 'https://www.google.com/maps?cid=9832992740400580902';
+---
+<section class="section shell featured-reviews" aria-labelledby="featured-google-reviews-heading">
+  <div class="heading">
+    <h2 id="featured-google-reviews-heading">Featured Google reviews for Daniel’s Lock &amp; Key</h2>
+    <p>These are selected five-star reviews, not Daniel’s overall Google rating or review count.</p>
+    <a href={googleProfile} target="_blank" rel="noopener noreferrer">See all reviews on Google ↗</a>
+  </div>
+  <iframe
+    src={widgetUrl}
+    title="Selected five-star Google reviews for Daniel’s Lock & Key Service"
+    loading="lazy"
+    referrerpolicy="no-referrer"
+    sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+  ></iframe>
+</section>
+<style>
+  .featured-reviews iframe {
+    display: block;
+    width: 100%;
+    height: 680px;
+    border: 0;
+    border-radius: 12px;
+  }
+  @media (max-width: 650px) {
+    .featured-reviews iframe { height: 760px; }
+  }
+</style>
