@@ -2,7 +2,8 @@
 import FeaturedGoogleReviews from './FeaturedGoogleReviews.astro';
 import NamedPhoto from './NamedPhoto.astro';
 import {site} from '../data/site';
-import {media, photoForService, vehicleEditorial} from '../data/serviceMedia';
+import { media, photoForService } from '../data/serviceMedia';
+import type { ServiceMedia } from '../data/serviceMedia';
 interface Props {
   slug: string; title: string; situations: readonly string[]; boundary: string;
   pillar?: 'residential'|'commercial'; related?: readonly string[]; reviews?: boolean;
@@ -12,7 +13,15 @@ const car = slug === 'car-lockout';
 const lockout = slug.includes('lockout');
 const call = `tel:${site.phoneHref}`;
 const photo = photoForService(slug);
-const photos = [...new Set([photo, ...(pillar==='commercial' ? [media.commercial, media.commercialLever] : [media.entry, media.rekey, media.latch])].filter((item): item is typeof media.entry => !!item))].slice(0,3);
+const subjectPhotos: Record<string, ServiceMedia[]> = {
+  'broken-key-extraction': [media.wornCylinder, media.worn, media.latch],
+  'landlord-rekeying': [media.apartment, media.removedCylinder, media.entry],
+  'commercial-rekeying': [media.cylinder, media.removedCylinder, media.latch],
+  'residential-rekeying': [media.removedCylinder, media.apartment, media.entry],
+  'new-home-rekeying': [media.entry, media.removedCylinder, media.apartment],
+};
+const candidates = subjectPhotos[slug] ?? [photo, ...(pillar === 'commercial' ? [media.cylinder, media.latch, media.removedCylinder] : [media.entry, media.apartment, media.latch])];
+const photos = [...new Set(candidates.filter((item): item is ServiceMedia => Boolean(item && !item.editorialHeight)))].slice(0, 3);
 const direction: Record<string,string> = {
   'house-lockout':'Tell Daniel which home entrance is locked and what proof of access you have.',
   'home-lockout':'Tell Daniel which home entrance is locked and what proof of access you have.',
@@ -58,10 +67,10 @@ const topics = [
   <ol class="steps">{steps.map((step,i)=><li><span>STEP 0{i+1}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
   <a class="pill" href={call}>Call Now · {site.phone}</a></div>
 </section>
-<section class="section shell" aria-labelledby="service-gallery-title">
-  <div class="heading"><h2 id="service-gallery-title">{car ? 'Passenger-vehicle lockout gallery' : 'Door and lock hardware gallery'}</h2><p>{car ? 'These illustrations show the type of vehicle and door Daniel can discuss when keys are locked inside.' : 'Hardware examples to help you describe your door or lock when you call.'}</p></div>
-  <div class:list={['service-photos', { 'two-photos': car || photos.length === 2 }]}>{(car ? vehicleEditorial : photos).map(image=><figure><NamedPhoto {image} sizes="(max-width: 640px) calc(100vw - 40px), 390px"/><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>
-</section>
+{!car && <section class="section shell" aria-labelledby="service-gallery-title">
+  <div class="heading"><h2 id="service-gallery-title">Door and lock hardware gallery</h2></div>
+  <div class:list={['service-photos', { 'two-photos': photos.length === 2 }]}>{photos.map(image=><figure><NamedPhoto {image} sizes="(max-width: 640px) calc(100vw - 40px), 390px"/><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>
+</section>}
 <section class="section shell coverage" aria-labelledby="service-coverage-title"><div><p class="kicker">Local coverage</p><h2 id="service-coverage-title">Mobile service by address</h2><p>Daniel comes to you in selected Los Angeles and Riverside communities. Call with the exact service address to confirm coverage and availability.</p></div><a class="outline" href="/service-areas/">View service areas →</a></section>
 <section class="section shell" aria-labelledby="service-faq-title"><h2 id="service-faq-title">Questions before you call</h2>{topics.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
 {reviews && <FeaturedGoogleReviews />}
