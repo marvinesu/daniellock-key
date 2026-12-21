@@ -68,7 +68,12 @@ const photoSizes = '(max-width: 740px) 100vw, 70vw';
 <style>
   .call-first-banner{position:relative;isolation:isolate;background:#071f40;color:#fff;overflow:hidden;display:grid;grid-template-rows:minmax(0,auto) minmax(10.2rem,auto);min-height:clamp(30rem,39vw,38rem);min-width:0}
   .text-only{min-height:0;grid-template-rows:auto;padding-bottom:clamp(1.3rem,3vw,3.3rem)}
-  .text-only .banner-copy,.text-only .banner-action{max-width:40rem}
+  @media(min-width:741px){
+    .text-only .banner-intro{text-align:center}
+    .text-only .banner-copy,.text-only .banner-action{max-width:54rem;margin-inline:auto}
+    .text-only .banner-action{align-items:center}
+    .text-only .banner-copy :global(.lede),.text-only .banner-call-guidance{margin-inline:auto}
+  }
   .banner-intro{z-index:2;position:relative;margin-top:0;padding-top:clamp(1.3rem,3vw,3.3rem);pointer-events:none;grid-area:1 / 1;align-self:start}
   .banner-copy,.banner-action{max-width:min(46vw,570px);pointer-events:auto;text-shadow:0 1px 12px #041c36}
   .banner-copy :global(h1){color:#fff;font-size:clamp(2.15rem,4.4vw,4.45rem)!important;line-height:1.04;letter-spacing:-.035em;margin:0 0 .75rem;text-wrap:balance}
