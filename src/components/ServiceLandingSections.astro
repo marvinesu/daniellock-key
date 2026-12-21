@@ -1,0 +1,79 @@
+---
+import FeaturedGoogleReviews from './FeaturedGoogleReviews.astro';
+import NamedPhoto from './NamedPhoto.astro';
+import {site} from '../data/site';
+import {media, photoForService} from '../data/serviceMedia';
+interface Props {
+  slug: string; title: string; situations: readonly string[]; boundary: string;
+  pillar?: 'residential'|'commercial'; related?: readonly string[]; reviews?: boolean;
+}
+const {slug,title,situations,boundary,pillar='residential',related=[],reviews=true} = Astro.props;
+const car = slug === 'car-lockout';
+const lockout = slug.includes('lockout');
+const call = `tel:${site.phoneHref}`;
+const photo = photoForService(slug);
+const photos = [...new Set([photo, ...(pillar==='commercial' ? [media.commercial, media.commercialLever] : [media.entry, media.rekey, media.latch])].filter((item): item is typeof media.entry => !!item))].slice(0,3);
+const direction: Record<string,string> = {
+  'house-lockout':'Tell Daniel which home entrance is locked and what proof of access you have.',
+  'home-lockout':'Tell Daniel which home entrance is locked and what proof of access you have.',
+  'apartment-lockout':'Share the building and unit number, and let Daniel know if a manager needs to approve access.',
+  'residential-rekeying':'Tell Daniel which working locks you want rekeyed and whether you have the current keys.',
+  'new-home-rekeying':'Count the doors that need new keys and mention any lock that already sticks.',
+  'lock-repair':'Describe when the lock sticks and whether it works with the door open.',
+  'lock-replacement':'Say which lock needs replacing and whether the door closes properly.',
+  'deadbolt-repair':'Describe whether the deadbolt sticks, turns freely or only locks when the door is open.',
+  'deadbolt-installation':'Describe the door and tell Daniel whether it already has a deadbolt.',
+  'broken-key-extraction':'Tell Daniel which property door has the broken key and whether the door is locked.',
+  'commercial-lockout':'Give the office or shop address, affected entrance and name of the person who can authorize entry.',
+  'commercial-rekeying':'Share the doors you want rekeyed and who will need access afterward.',
+  'storefront-lock-repair':'Describe the storefront entrance, the affected hardware and whether customers use that door.',
+  'office-lock-repair':'Have the office address, suite and a description of the lock problem ready.',
+  'landlord-rekeying':'Share the unit and door list, expected turnover date and who can approve the work.',
+  'commercial-lock-service':'Say which business door is affected and whether you need entry, rekeying or repair.',
+  'car-lockout':'Say where you are parked and have the year, make and model of the vehicle ready.',
+  'all-services':'Give the service address and say whether you are locked out or need planned work.',
+  'residential':'Share the affected door and tell Daniel whether you need entry, new working keys or repair.',
+  'commercial':'Tell Daniel whether it is an office, storefront or rental and who can approve the work.'
+};
+const availability = car ? 'Daniel checks coverage and whether your passenger vehicle is eligible for lockout entry.' : 'Daniel checks the exact service address and lets you know whether and when he can help.';
+const scope = car ? 'Daniel confirms you are authorized to access the vehicle and explains what the visit would involve.' : lockout ? 'Have photo ID and proof you are authorized to enter. Daniel reviews the proposed work with you.' : 'Daniel confirms who can approve work and explains the options for the door or lock.';
+const steps = [
+  {title:'Tell Daniel what happened',body:direction[slug] ?? 'Describe the affected door and what you need help with.'},
+  {title:'Confirm coverage and availability',body:availability},
+  {title:'Review the plan and estimate',body:`${scope} Ask for an estimate before work begins.`},
+];
+const topics = [
+ {q:`Can Daniel help with ${title.toLowerCase()} at my address?`,a:availability},
+ {q:'What should I have ready before I call?',a:steps[0].body},
+ {q:car?'Do you make car keys or repair ignitions?':'Can I ask about cost before work begins?',a:car?'No. Daniel provides passenger-vehicle entry only when keys are locked inside. No replacement keys, fobs, programming or ignition work.':'Yes. Ask Daniel what the visit and proposed work would cost, and what could affect that estimate, before you approve the job.'},
+];
+---
+<div class="landing-sections">
+<section class="section shell service-detail" aria-labelledby="service-situations-title">
+  <div><p class="kicker">When to call</p><h2 id="service-situations-title">Common reasons to ask for help</h2><ul class="check-list">{situations.map(item=><li>{item}</li>)}</ul></div>
+  <aside><h2>Before you book</h2><p>{boundary}</p><a class="pill" href={call}>Call Daniel · {site.phone}</a></aside>
+</section>
+<section class="service-process" aria-labelledby="service-process-title" data-service-process={slug}>
+  <div class="shell section"><p class="kicker">How We Work</p><h2 id="service-process-title">From your call to the estimate</h2>
+  <ol class="steps">{steps.map((step,i)=><li><span>STEP 0{i+1}</span><h3>{step.title}</h3><p>{step.body}</p></li>)}</ol>
+  <a class="pill" href={call}>Call Now · {site.phone}</a></div>
+</section>
+<section class="section shell" aria-labelledby="service-gallery-title">
+  <div class="heading"><h2 id="service-gallery-title">{car ? 'Passenger-vehicle lockout gallery' : 'Door and lock hardware gallery'}</h2><p>{car ? 'This illustration shows the type of help Daniel offers when keys are locked inside.' : 'Hardware examples to help you describe your door or lock when you call.'}</p></div>
+  {car ? <figure class="vehicle-figure"><img src="/images/illustrations/passenger-car-lockout-illustration-960.webp" srcset="/images/illustrations/passenger-car-lockout-illustration-480.webp 480w, /images/illustrations/passenger-car-lockout-illustration-960.webp 960w" sizes="(max-width: 760px) 90vw, 640px" width="960" height="540" loading="lazy" decoding="async" alt="Illustration of a parked passenger vehicle"><figcaption>Illustration · Keys locked inside entry only.</figcaption></figure> :
+  <div class="service-photos">{photos.map(image=><figure><NamedPhoto {image} sizes="(max-width: 640px) calc(100vw - 40px), 390px"/><figcaption><strong>{image.title}</strong><span>{image.caption}</span></figcaption></figure>)}</div>}
+</section>
+<section class="section shell coverage" aria-labelledby="service-coverage-title"><div><p class="kicker">Local coverage</p><h2 id="service-coverage-title">Mobile service by address</h2><p>Daniel comes to you in selected Los Angeles and Riverside communities. Call with the exact service address to confirm coverage and availability.</p></div><a class="outline" href="/service-areas/">View service areas →</a></section>
+<section class="section shell" aria-labelledby="service-faq-title"><h2 id="service-faq-title">Questions before you call</h2>{topics.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}</section>
+{reviews && <FeaturedGoogleReviews />}
+<section class="section shell" aria-labelledby="service-related-title"><h2 id="service-related-title">More locksmith services</h2><div class="related-grid">{related.map(slug=><a href={`/${slug}/`}>{slug.replaceAll('-',' ')} →</a>)}{slug!=='all-services'&&<a href="/all-services/">All services →</a>}<a href="/residential/">Residential services →</a><a href="/commercial/">Commercial services →</a>{!car&&<a href="/car-lockout/">Passenger-vehicle lockouts →</a>}</div></section>
+<section class="service-process end-call"><div class="shell section"><h2>Need locksmith help?</h2><p>Tell Daniel where you are and what happened.</p><a class="pill" href={call}>Call Daniel · {site.phone}</a></div></section>
+</div>
+<style>
+.landing-sections .section{padding-block:clamp(2rem,5vw,4rem)}
+.service-process{background:#071f40;color:#fff;text-align:center}.service-process h2{color:#fff}.service-process .kicker{color:#abcdf3}
+.steps,.service-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:0}.steps{list-style:none;text-align:left;margin:1.7rem 0}.steps li,.service-photos figure,.vehicle-figure{margin:0;padding:1.2rem;background:#f4f8ff;color:#071f40;border:1px solid #cbd5e1;border-radius:.8rem}.steps li{border-top:4px solid #f7ce24}.steps li span{font-size:.8rem;font-weight:800;color:#174e8b}.steps p{margin-bottom:0}
+.service-photos figure,.vehicle-figure{padding:0;overflow:hidden}.service-photos img,.vehicle-figure img{display:block;width:100%;height:auto}.vehicle-figure{max-width:640px}.service-photos figcaption,.vehicle-figure figcaption{padding:.7rem 1rem}.service-photos figcaption span{display:block;margin-top:.3rem}
+.coverage{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-block:1px solid #cbd5e1}.coverage .outline{flex:none}
+@media(max-width:700px){.steps,.service-photos{grid-template-columns:1fr}.coverage{align-items:flex-start;flex-direction:column}}
+</style>

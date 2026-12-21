@@ -1,13 +1,13 @@
 ---
-import FeaturedGoogleReviews from '../components/FeaturedGoogleReviews.astro';
+import ServiceLandingSections from '../components/ServiceLandingSections.astro';
 import CallFirstBanner from '../components/CallFirstBanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';import {residentialDetails,commercialDetails} from '../data/serviceArchitecture';
 ---
-<BaseLayout title="Locksmith Services Hollywood | Daniel's Lock & Key" description="Find house, apartment, business and car lockout help in Hollywood. Browse lock repair, lock replacement and rekeying for homes and businesses." canonical="/all-services/"><CallFirstBanner>
+<BaseLayout title="Locksmith Services Hollywood | Daniel's Lock & Key" description="Find house, apartment, business and car lockout help in Hollywood. Browse lock repair, lock replacement and rekeying for homes and businesses." canonical="/all-services/"><CallFirstBanner requestHref={null}>
 <p class="kicker">Home, business and car lockout help</p>
 <h1>Locksmith services in Hollywood</h1>
 <p class="lede">Locked out? Call Daniel. If you can still get in and need new keys or a lock repair, choose a service below.</p>
 </CallFirstBanner>
 <div class="shell below-banner-link"><a href="/service-areas/">Find your city or neighborhood →</a></div><section class="section shell"><div class="heading"><h2>Residential</h2><a href="/residential/">See residential services →</a></div><div class="area-cards">{residentialDetails.map(s=><article><h3>{s.title}</h3><p>{s.description}</p><a href={`/${s.slug}/`}>Explore {s.title} →</a></article>)}</div></section><section class="section shell"><div class="heading"><h2>Offices, storefronts and rentals</h2><a href="/commercial/">See commercial services →</a></div><div class="area-cards">{commercialDetails.map(s=><article><h3>{s.title}</h3><p>{s.description}</p><a href={`/${s.slug}/`}>Explore {s.title} →</a></article>)}</div></section><section class="section shell"><div class="heading"><h2>Car lockout help</h2><p>Help when keys are locked inside a passenger vehicle. No replacement car keys, fobs, key programming or ignition work.</p></div><a class="pill" href="/car-lockout/">View car lockout help</a></section>
-<FeaturedGoogleReviews />
+<ServiceLandingSections slug="all-services" title="Locksmith Services" situations={["You are locked out of a home or business", "Your door lock sticks or needs rekeying", "Your keys are locked inside a passenger vehicle"]} boundary="Call with the exact address and a description of the issue so Daniel can check scope and availability." pillar="residential"/>
 </BaseLayout>

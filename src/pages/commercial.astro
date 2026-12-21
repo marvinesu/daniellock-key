@@ -1,12 +1,12 @@
 ---
-import FeaturedGoogleReviews from '../components/FeaturedGoogleReviews.astro';
+import ServiceLandingSections from '../components/ServiceLandingSections.astro';
 import CallFirstBanner from '../components/CallFirstBanner.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';import {commercialDetails} from '../data/serviceArchitecture';const icons=['door-open','key','store-alt','briefcase','apartment'];
 ---
-<BaseLayout title="Commercial Locksmith Hollywood | Daniel's Lock & Key" description="Selected Hollywood commercial lockout, rekeying, storefront and office lock repair, and landlord support." canonical="/commercial/"><CallFirstBanner>
+<BaseLayout title="Commercial Locksmith Hollywood | Daniel's Lock & Key" description="Selected Hollywood commercial lockout, rekeying, storefront and office lock repair, and landlord support." canonical="/commercial/"><CallFirstBanner requestHref={null}>
 <p class="kicker">Offices, storefronts and rentals</p>
 <h1>Commercial locksmith in Hollywood</h1>
 <p class="lede">Locked out of your office or shop? Call Daniel. For a staff or tenant change, a door that will not latch, or a lock that sticks, request a visit.</p>
 </CallFirstBanner><section class="section shell"><div class="heading"><h2>Commercial lockouts, rekeying and repairs</h2><p>If the problem involves an electronic entry system or an emergency exit, call first to check whether Daniel can help with that equipment.</p></div><div class="service-list">{commercialDetails.map((s,i)=><article data-reveal><i class={`fi fi-rr-${icons[i]} service-symbol`} aria-hidden="true"></i><div><p>{s.eyebrow}</p><h3>{s.title}</h3><p>{s.intro}</p></div><a href={`/${s.slug}/`}>Details →</a></article>)}</div></section>
-<FeaturedGoogleReviews />
+<ServiceLandingSections slug="commercial" title="Commercial Locksmith Services" situations={["An authorized person is locked out of an office or storefront", "Staff changes mean you need new keys for existing working locks", "An office or storefront lock no longer secures the door"]} boundary="Tell Daniel about electronic entry or a fire-rated exit before booking so he can confirm scope." pillar="commercial"/>
 </BaseLayout>

@@ -1,11 +1,14 @@
 ---
+import ServiceLandingSections from './ServiceLandingSections.astro';
 import CallFirstBanner from './CallFirstBanner.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';import {site} from '../data/site';import type {DetailService} from '../data/serviceArchitecture';
-const {service,pillar}=Astro.props as {service:DetailService,pillar:'residential'|'commercial'};const isLockout=service.slug.endsWith('-lockout');
+import BaseLayout from '../layouts/BaseLayout.astro';import type {DetailService} from '../data/serviceArchitecture';
+const {service,pillar}=Astro.props as {service:DetailService,pillar:'residential'|'commercial'};
 ---
-<BaseLayout title={`${service.title} Hollywood | Daniel's Lock & Key`} description={service.description} canonical={`/${service.slug}/`}><CallFirstBanner>
+<BaseLayout title={`${service.title} Hollywood | Daniel's Lock & Key`} description={service.description} canonical={`/${service.slug}/`}><CallFirstBanner requestHref={null}>
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href={`/${pillar}/`}>{pillar}</a><span>/</span><span aria-current="page">{service.title}</span></nav>
 <p class="kicker">{service.eyebrow}</p>
 <h1>{service.title} in Hollywood</h1>
 <p class="lede">{service.intro}</p>
-</CallFirstBanner><section class="section shell service-detail"><div><p class="kicker">When to call</p><h2>Common reasons to ask for help</h2><ul class="check-list">{service.situations.map(item=><li>{item}</li>)}</ul><h2>What to tell Daniel</h2><ul class="check-list"><li>{isLockout?'Have photo ID and something that shows you can enter, such as a lease or confirmation from the property manager.':'Tell Daniel who can approve work on the lock.'}</li><li>The address and which door has the problem</li><li>Photos of the door and lock if you are planning a repair or rekey</li><li>Any landlord or building requirements</li></ul></div><aside><h2>Before you book</h2><p>{service.boundary}</p><p>Call with your address and tell Daniel what happened. He will check availability and explain what he can do. <a href="/service-areas/">Find your city or neighborhood</a>.</p><a class="pill" href={`tel:${site.phoneHref}`}>Call Daniel</a></aside></section><section class="section shell"><div class="heading"><p class="kicker">Other locksmith services</p><h2>If you need something different</h2></div><div class="related-grid">{service.related.map(slug=><a href={`/${slug}/`}>{slug.replaceAll('-',' ')} →</a>)}<a href={`/${pillar}/`}>All {pillar} services →</a></div></section></BaseLayout>
+</CallFirstBanner>
+<ServiceLandingSections slug={service.slug} title={service.title} situations={service.situations} boundary={service.boundary} {pillar} related={service.related}/>
+</BaseLayout>
